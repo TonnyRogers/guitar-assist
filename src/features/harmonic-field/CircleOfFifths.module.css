@@ -1,0 +1,92 @@
+.wrap {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: center;
+}
+
+.circle {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.segment {
+  cursor: pointer;
+  outline: none;
+}
+
+.shape {
+  fill: var(--bg-elev-2);
+  stroke: var(--border);
+  stroke-width: 1;
+  transition:
+    fill var(--dur) var(--ease),
+    stroke var(--dur) var(--ease);
+}
+
+.min .shape {
+  fill: var(--bg-sunken);
+}
+
+.segment:hover .shape {
+  fill: color-mix(in srgb, var(--accent) 12%, var(--bg-elev-2));
+}
+
+.segment:focus-visible .shape {
+  stroke: var(--focus);
+  stroke-width: 2;
+}
+
+.near .shape {
+  fill: color-mix(in srgb, var(--accent) 14%, var(--bg-elev-2));
+}
+
+.active .shape {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+.label {
+  fill: var(--text);
+  font-size: 13px;
+  font-weight: 650;
+  pointer-events: none;
+}
+
+.min .label {
+  fill: var(--text-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.active .label {
+  fill: var(--accent-contrast);
+}
+
+.center {
+  fill: var(--bg-elev);
+  stroke: var(--border);
+}
+
+.centerKey {
+  fill: var(--text);
+  font-size: 26px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.centerSig {
+  fill: var(--text-faint);
+  font-size: 7.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.hint {
+  font-size: var(--text-xs);
+  color: var(--text-faint);
+  text-align: center;
+  max-width: 300px;
+}

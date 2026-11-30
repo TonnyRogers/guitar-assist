@@ -1,0 +1,391 @@
+/*
+ * Prática.
+ * Celular (<600px): a página ocupa exatamente a área visível entre a barra
+ * superior e a de abas; os 7 graus dividem a altura restante → sem rolagem.
+ * ≥600px: fluxo normal, blocos em grade, com notas, rótulos e resumo.
+ */
+
+.fn_tonic {
+  --fn: var(--fn-tonic);
+}
+.fn_subdominant {
+  --fn: var(--fn-subdominant);
+}
+.fn_dominant {
+  --fn: var(--fn-dominant);
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: calc(-1 * var(--space-3));
+  height: max(
+    500px,
+    calc(
+      100dvh - var(--topbar-h) - var(--tabbar-h) - env(safe-area-inset-top) - env(safe-area-inset-bottom) -
+        var(--space-5)
+    )
+  );
+}
+
+/* ---------- Controles ---------- */
+
+.keyBar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.tonics {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.tonic {
+  appearance: none;
+  min-height: 38px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  font-size: var(--text-md);
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+
+.tonic:hover {
+  border-color: var(--border-strong);
+}
+
+.tonic:active {
+  transform: scale(0.96);
+}
+
+.tonicActive,
+.tonicActive:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.tonicMinor {
+  font-size: 0.75em;
+  font-weight: 600;
+}
+
+.keyRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.keyTitle {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.keyName {
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.keyMeta {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.keyMetaLong {
+  display: none;
+}
+
+.keyActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: none;
+}
+
+/* ---------- Legenda ---------- */
+
+.legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: 650;
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legendSwatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--fn);
+}
+
+/* ---------- Graus ---------- */
+
+.board {
+  list-style: none;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(7, minmax(40px, 1fr));
+  gap: 6px;
+}
+
+.board > li {
+  display: grid;
+  min-height: 0;
+}
+
+.tile {
+  position: relative;
+  appearance: none;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  grid-template-areas: 'roman chord';
+  align-items: center;
+  width: 100%;
+  min-height: 0;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--fn);
+  color: var(--fn-ink);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    filter var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+
+.tile:hover {
+  filter: brightness(1.06);
+}
+
+.tile:active {
+  transform: scale(0.985);
+}
+
+.tilePlaying {
+  box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--fn-ink) 75%, transparent);
+}
+
+.roman {
+  grid-area: roman;
+  font-size: var(--text-md);
+  font-weight: 750;
+  opacity: 0.8;
+}
+
+.romanFull {
+  display: none;
+}
+
+.chord {
+  grid-area: chord;
+  font-size: clamp(1.25rem, 3.6dvh, 1.75rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.notes,
+.fn,
+.key,
+.extras {
+  display: none;
+}
+
+/* ---------- Telas maiores ---------- */
+
+@media (min-width: 600px) {
+  .page {
+    height: auto;
+    margin-top: 0;
+    gap: var(--space-4);
+  }
+
+  .tonic {
+    min-height: var(--tap);
+    font-size: var(--text-lg);
+  }
+
+  .keyName {
+    font-size: clamp(2.4rem, 1.8rem + 2vw, 3.4rem);
+  }
+
+  .keyMetaLong {
+    display: inline;
+  }
+
+  .board {
+    flex: none;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: none;
+    gap: var(--space-2);
+  }
+
+  .tile {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'roman' 'chord' 'notes' 'fn';
+    align-content: start;
+    row-gap: 2px;
+    min-height: 150px;
+    padding: var(--space-4);
+  }
+
+  .romanShort {
+    display: none;
+  }
+
+  .romanFull {
+    display: inline;
+  }
+
+  .chord {
+    font-size: var(--text-2xl);
+    margin-top: var(--space-1);
+  }
+
+  .notes {
+    display: block;
+    grid-area: notes;
+    font-size: var(--text-xs);
+    opacity: 0.75;
+    letter-spacing: 0.04em;
+  }
+
+  .fn {
+    display: block;
+    grid-area: fn;
+    margin-top: auto;
+    padding-top: var(--space-3);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .extras {
+    display: grid;
+    gap: var(--space-3);
+  }
+}
+
+@media (min-width: 720px) {
+  .tonics {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .board {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  .chord {
+    font-size: var(--text-xl);
+  }
+}
+
+/* Dica de atalho só onde há teclado/mouse. */
+@media (min-width: 600px) and (hover: hover) {
+  .key {
+    display: block;
+    position: absolute;
+    top: var(--space-2);
+    right: var(--space-2);
+    background: color-mix(in srgb, var(--fn-ink) 12%, transparent);
+    border-color: color-mix(in srgb, var(--fn-ink) 30%, transparent);
+    color: inherit;
+  }
+}
+
+@media (hover: none) {
+  .keyboardHint {
+    display: none;
+  }
+}
+
+kbd {
+  min-width: 20px;
+  padding: 0 5px;
+  border-radius: 5px;
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
+  background: var(--bg-elev-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ---------- Resumo (≥600px) ---------- */
+
+.summary {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+}
+
+.summaryRow {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: baseline;
+}
+
+.summaryRow dt {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 750;
+}
+
+.summaryRow dd {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  font-weight: 700;
+}
+
+.summaryChord small {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-faint);
+}
+
+.shortcuts {
+  font-size: var(--text-sm);
+  color: var(--text-faint);
+}

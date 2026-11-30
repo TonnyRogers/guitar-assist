@@ -1,0 +1,11 @@
+/* No celular, "Menor" some visualmente (continua acessível). */
+@media (max-width: 559px) {
+  .prefix {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}

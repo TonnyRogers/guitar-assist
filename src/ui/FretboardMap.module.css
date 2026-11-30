@@ -1,0 +1,90 @@
+.scroller {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius-md);
+  scrollbar-width: thin;
+}
+
+.map {
+  min-width: 680px;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+.wood {
+  fill: var(--fretboard-wood);
+}
+
+.inlay {
+  fill: var(--fretboard-inlay);
+}
+
+.nut {
+  stroke: var(--diagram-nut);
+  stroke-width: 4;
+}
+
+.fret {
+  stroke: var(--diagram-line);
+  stroke-width: 1.5;
+}
+
+.string {
+  stroke: color-mix(in srgb, var(--diagram-line) 70%, var(--text));
+}
+
+.fretNumber {
+  fill: var(--text-faint);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.note {
+  transition: opacity var(--dur) var(--ease);
+}
+
+.dim {
+  opacity: 0.5;
+}
+
+.dot {
+  fill: var(--bg-elev-2);
+  stroke: var(--border-strong);
+  stroke-width: 1.2;
+}
+
+.root {
+  fill: color-mix(in srgb, var(--accent) 30%, var(--bg-elev-2));
+  stroke: var(--accent);
+}
+
+.active {
+  fill: var(--diagram-dot);
+  stroke: var(--diagram-dot);
+}
+
+.active.root {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+.label {
+  fill: var(--text);
+  font-size: 8.5px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.active + .label {
+  fill: var(--diagram-dot-text);
+}
+
+.active.root + .label {
+  fill: var(--accent-contrast);
+}
+
+.rootLabel {
+  fill: var(--accent-strong);
+}

@@ -1,0 +1,77 @@
+.diagram {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  user-select: none;
+}
+
+.fret {
+  stroke: var(--diagram-line);
+  stroke-width: 1;
+}
+
+.string {
+  stroke: var(--diagram-line);
+}
+
+.nut {
+  fill: var(--diagram-nut);
+}
+
+.baseFret {
+  fill: var(--text-muted);
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.muted line {
+  stroke: var(--text-faint);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.open {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 1.5;
+}
+
+.openRoot {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.barre {
+  fill: var(--diagram-dot);
+  opacity: 0.92;
+}
+
+.dot {
+  fill: var(--diagram-dot);
+  transition: fill var(--dur) var(--ease);
+}
+
+.root {
+  fill: var(--accent);
+}
+
+.dotLabel {
+  fill: var(--diagram-dot-text);
+  font-size: 9.5px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.dotLabelSmall {
+  font-size: 7.5px;
+}
+
+.rootLabel {
+  fill: var(--accent-contrast);
+}
+
+.footer {
+  fill: var(--text-muted);
+  font-size: 9px;
+  font-weight: 600;
+}

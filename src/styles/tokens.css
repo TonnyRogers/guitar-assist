@@ -1,0 +1,114 @@
+/*
+ * Design tokens. Toda cor, espaçamento e raio vem daqui: os componentes
+ * nunca usam valores soltos. O tema escuro é o padrão.
+ */
+:root {
+  --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: clamp(1.9rem, 1.4rem + 2vw, 2.6rem);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur: 220ms;
+
+  --tap: 44px;
+  --sidebar-w: 248px;
+  --tabbar-h: 64px;
+  --topbar-h: 56px;
+  --content-max: 1180px;
+
+  /* Tema escuro (padrão) — ébano e latão. */
+  --bg: #0d0e11;
+  --bg-elev: #15171c;
+  --bg-elev-2: #1c1f26;
+  --bg-sunken: #0a0b0d;
+  --border: #262a33;
+  --border-strong: #363b47;
+  --text: #edebe6;
+  --text-muted: #a3a5ad;
+  --text-faint: #6f727c;
+  --accent: #e8a74e;
+  --accent-strong: #f3bb68;
+  --accent-contrast: #1d1306;
+  --focus: #f3bb68;
+
+  --fn-tonic: #4cc3a0;
+  --fn-subdominant: #8b97ff;
+  --fn-dominant: #f2766a;
+  /* Texto sobre blocos preenchidos com a cor da função. */
+  --fn-ink: #0d0e11;
+
+  --diagram-line: #4a4f5c;
+  --diagram-nut: #d9d6cf;
+  --diagram-dot: #edebe6;
+  --diagram-dot-text: #0d0e11;
+  --fretboard-wood: #17130f;
+  --fretboard-inlay: #3a332b;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 8px 24px rgb(0 0 0 / 0.35);
+
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg: #f6f3ec;
+  --bg-elev: #fffdf9;
+  --bg-elev-2: #f0ece3;
+  --bg-sunken: #ebe6db;
+  --border: #e0d9cb;
+  --border-strong: #cfc6b4;
+  --text: #1c1d21;
+  --text-muted: #5b5d66;
+  --text-faint: #8b8d95;
+  --accent: #b8701a;
+  --accent-strong: #9c5c10;
+  --accent-contrast: #fffaf2;
+  --focus: #9c5c10;
+
+  --fn-tonic: #138a69;
+  --fn-subdominant: #4c58d4;
+  --fn-dominant: #cf4538;
+  --fn-ink: #ffffff;
+
+  --diagram-line: #b6ad9c;
+  --diagram-nut: #2a2b30;
+  --diagram-dot: #1c1d21;
+  --diagram-dot-text: #fffdf9;
+  --fretboard-wood: #efe6d6;
+  --fretboard-inlay: #d8ccb6;
+
+  --shadow-sm: 0 1px 2px rgb(60 40 10 / 0.08);
+  --shadow-md: 0 8px 24px rgb(60 40 10 / 0.1);
+
+  color-scheme: light;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur: 0ms;
+  }
+}

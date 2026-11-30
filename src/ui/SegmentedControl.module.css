@@ -1,0 +1,75 @@
+.wrap {
+  min-width: 0;
+}
+
+.group {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--bg-sunken);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.group::-webkit-scrollbar {
+  display: none;
+}
+
+.stretch {
+  display: flex;
+  width: 100%;
+}
+
+.stretch .option {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-inline: var(--space-2);
+}
+
+@media (max-width: 559px) {
+  .stretch.md .option {
+    font-size: var(--text-xs);
+    padding-inline: 6px;
+  }
+}
+
+.option {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  white-space: nowrap;
+  font-weight: 550;
+  transition:
+    background var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.md .option {
+  min-height: 38px;
+  padding: 0 var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.sm .option {
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  font-size: var(--text-xs);
+}
+
+.option:hover {
+  color: var(--text);
+}
+
+.active {
+  background: var(--bg-elev-2);
+  color: var(--text);
+  box-shadow:
+    var(--shadow-sm),
+    inset 0 0 0 1px var(--border-strong);
+}
