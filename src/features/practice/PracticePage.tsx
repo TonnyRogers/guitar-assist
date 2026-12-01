@@ -1,10 +1,11 @@
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { usePrefs } from '@/app/store';
 import { defaultVoicing, voicingMidi } from '@/core/fretboard';
 import { chromaticTonics, parseTonicOrDefault, pitchClass, type FieldDegree } from '@/core/theory';
 import { useCurrentKey } from '@/hooks/useCurrentKey';
 import { playChord, usePlayback } from '@/hooks/usePlayback';
 import { DegreeBoard, FunctionLegend, FunctionSummary } from './DegreeBoard';
+import { DegreeChordPanel } from './DegreeChordPanel';
 import { KeyBar } from './KeyBar';
 import s from './Practice.module.css';
 
@@ -23,9 +24,14 @@ export default function PracticePage() {
   const { tonic, tonicName, mode, size, field } = useCurrentKey();
   const setKey = usePrefs((st) => st.setKey);
   const set = usePrefs((st) => st.set);
+  const leftHanded = usePrefs((st) => st.leftHanded);
   const { playingId } = usePlayback();
+  // Grau (0–6) cujo diagrama está aberto; null = fechado. Ao trocar de tom, o mesmo grau continua aberto.
+  const [selected, setSelected] = useState<number | null>(null);
+  const closePanel = useCallback(() => setSelected(null), []);
 
   const play = useCallback((d: FieldDegree) => {
+    setSelected(d.index);
     const v = defaultVoicing(d.chord);
     if (v) void playChord(PLAY_PREFIX + d.chord.symbol, voicingMidi(v));
   }, []);
@@ -36,10 +42,14 @@ export default function PracticePage() {
     setKey(options[Math.floor(Math.random() * options.length)]);
   }, [mode, tonic, setKey]);
 
-  // Atalhos: 1–7 tocam os graus, R sorteia um tom.
+  // Atalhos: 1–7 tocam os graus, R sorteia um tom, Esc fecha o diagrama.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey || isTypingTarget(e.target)) return;
+      if (e.key === 'Escape') {
+        setSelected(null);
+        return;
+      }
       const n = Number(e.key);
       if (n >= 1 && n <= 7) {
         e.preventDefault();
@@ -54,6 +64,7 @@ export default function PracticePage() {
   }, [field, play, randomKey]);
 
   const playingSymbol = playingId?.startsWith(PLAY_PREFIX) ? playingId.slice(PLAY_PREFIX.length) : null;
+  const selectedDegree = selected === null ? undefined : field[selected];
 
   return (
     <div className={s.page}>
@@ -71,12 +82,15 @@ export default function PracticePage() {
       />
 
       <FunctionLegend />
-      <DegreeBoard field={field} playingSymbol={playingSymbol} onPlay={play} />
+      <div className={s.stage}>
+        <DegreeBoard field={field} playingSymbol={playingSymbol} selectedIndex={selected} onPlay={play} />
+        {selectedDegree && <DegreeChordPanel degree={selectedDegree} leftHanded={leftHanded} onClose={closePanel} />}
+      </div>
 
       <div className={s.extras}>
         <FunctionSummary field={field} />
         <p className={s.shortcuts}>
-          Toque num grau para ouvir.
+          Toque num grau para ouvir e ver como tocar.
           <span className={s.keyboardHint}>
             {' '}
             No teclado: <kbd>1</kbd>–<kbd>7</kbd> tocam os graus, <kbd>R</kbd> sorteia um tom.

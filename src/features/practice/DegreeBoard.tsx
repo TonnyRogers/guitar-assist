@@ -21,23 +21,26 @@ export function FunctionLegend() {
 interface Props {
   field: readonly FieldDegree[];
   playingSymbol: string | null;
+  selectedIndex: number | null;
   onPlay: (degree: FieldDegree) => void;
 }
 
-/** Os 7 graus como blocos coloridos pela função. Tocar num grau toca o acorde. */
-export const DegreeBoard = memo(function DegreeBoard({ field, playingSymbol, onPlay }: Props) {
+/** Os 7 graus como blocos coloridos pela função. Tocar num grau toca o acorde e mostra o diagrama. */
+export const DegreeBoard = memo(function DegreeBoard({ field, playingSymbol, selectedIndex, onPlay }: Props) {
   return (
     <ol className={s.board} aria-label="Graus do tom">
       {field.map((d) => {
         const info = FUNCTION_INFO[d.func];
         const playing = playingSymbol === d.chord.symbol;
+        const selected = selectedIndex === d.index;
         return (
           <li key={d.index}>
             <button
               type="button"
-              className={cx(s.tile, s[`fn_${d.func}`], playing && s.tilePlaying)}
+              className={cx(s.tile, s[`fn_${d.func}`], playing && s.tilePlaying, selected && s.tileSelected)}
               onClick={() => onPlay(d)}
-              aria-label={`Grau ${formatRoman(d.roman)}: ${formatChord(d.chord)}, ${info.label}. Tocar.`}
+              aria-current={selected ? 'true' : undefined}
+              aria-label={`Grau ${formatRoman(d.roman)}: ${formatChord(d.chord)}, ${info.label}. Tocar e ver o diagrama.`}
             >
               <kbd className={s.key} aria-hidden="true">
                 {d.index + 1}
