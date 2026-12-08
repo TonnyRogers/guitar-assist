@@ -28,4 +28,12 @@ export const LESSONS: readonly LessonSummary[] = [
     minutes: 10,
     tags: ['mapa do braço', 'notas', 'CAGED'],
   },
+  {
+    slug: 'intervalos-na-mesma-casa',
+    title: 'Leia os intervalos descendo pela mesma casa',
+    summary:
+      'Com a tônica na 6ª corda, a casa dela sempre dá tônica, 4ª, 7ª menor, 3ª menor, 5ª e oitava nas cordas de baixo. Meio tom antes, a sequência também é fixa. Duas sequências para achar qualquer acorde.',
+    minutes: 8,
+    tags: ['intervalos', 'acordes', 'percepção'],
+  },
 ];

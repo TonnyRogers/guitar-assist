@@ -52,7 +52,8 @@ export const LessonNeck = memo(function LessonNeck({ first, last, dots, label, b
   const cols = last - first + 1;
   const width = PAD_L + fretW * cols + PAD_R;
   const top = PAD_T + (box?.label ? BOX_T : 0);
-  const height = top + GAP * (n - 1) + PAD_B;
+  // Pontos maiores no zoom: mais espaço para o número da casa não encostar.
+  const height = top + GAP * (n - 1) + PAD_B + (zoom ? 6 : 0);
   // Com a coluna da casa 0, a madeira começa depois dela.
   const woodCols = first === 0 ? cols - 1 : cols;
   const woodStart = PAD_L + (cols - woodCols) * fretW;
