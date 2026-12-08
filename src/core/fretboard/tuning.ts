@@ -3,12 +3,15 @@ export interface Tuning {
   readonly name: string;
   /** Notas MIDI das cordas soltas, da mais grave (6ª) para a mais aguda (1ª). */
   readonly strings: readonly number[];
+  /** Nome da nota de cada corda solta, na mesma ordem de `strings` (ASCII). */
+  readonly labels: readonly string[];
 }
 
 export const STANDARD_TUNING: Tuning = {
   id: 'standard',
   name: 'Padrão (E A D G B E)',
   strings: [40, 45, 50, 55, 59, 64],
+  labels: ['E', 'A', 'D', 'G', 'B', 'E'],
 };
 
 /** Número da corda na convenção do violonista (6 = Mi grave). */

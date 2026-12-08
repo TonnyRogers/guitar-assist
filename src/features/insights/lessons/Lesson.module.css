@@ -1,0 +1,535 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-7);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--tap);
+  margin-bottom: var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back:hover {
+  color: var(--text);
+}
+
+.backIcon {
+  transform: rotate(180deg);
+}
+
+/* Controles ------------------------------------------------------------ */
+
+.controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  margin-top: calc(-1 * var(--space-4));
+}
+
+.tonics {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+
+@media (min-width: 720px) {
+  .tonics {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+.tonic {
+  appearance: none;
+  min-height: 38px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-elev-2);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+
+.tonic:hover {
+  border-color: var(--border-strong);
+}
+
+.tonicActive,
+.tonicActive:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.tonicMinor {
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.scaleBlurb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.scaleNote {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--bg-elev-2);
+  font-weight: 700;
+}
+
+.scaleNote small {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-faint);
+}
+
+.scaleBlurbText {
+  flex-basis: 100%;
+  color: var(--text-muted);
+}
+
+/* Seções ---------------------------------------------------------------- */
+
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.sectionTitle {
+  font-size: var(--text-xl);
+  font-weight: 680;
+}
+
+.stepTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-xl);
+  font-weight: 680;
+}
+
+.stepNumber {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-size: var(--text-md);
+  font-weight: 800;
+}
+
+.body {
+  max-width: 720px;
+  color: var(--text-muted);
+}
+
+.compare {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+@media (min-width: 960px) {
+  .compare {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.compareCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  align-content: start;
+  padding: var(--space-4);
+}
+
+.compareTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.compareBad {
+  color: var(--lesson-shift);
+}
+
+.compareGood {
+  color: var(--fn-tonic);
+}
+
+.compareStat {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.compareStat strong {
+  font-size: var(--text-lg);
+  color: var(--text);
+}
+
+.demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.demoHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.demoCaption {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  max-width: 460px;
+}
+
+.demoActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.zoomWrap {
+  display: grid;
+  justify-items: center;
+}
+
+.tips,
+.mistakes {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 720px;
+  padding-left: var(--space-5);
+  font-size: var(--text-sm);
+}
+
+.tips li::marker {
+  color: var(--accent);
+}
+
+.hint {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.hint svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--accent);
+}
+
+.rule {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--lesson-shift);
+  background: color-mix(in srgb, var(--lesson-shift) 10%, var(--bg-elev-2));
+  font-weight: 650;
+}
+
+.rule svg {
+  flex: none;
+  color: var(--lesson-shift);
+}
+
+/* Dedos por corda --------------------------------------------------------- */
+
+.fingerChips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.fingerGroup {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-elev-2);
+}
+
+.fingerGroupShift {
+  border-style: dashed;
+  border-color: var(--lesson-shift);
+}
+
+.fingerString {
+  font-size: var(--text-xs);
+  color: var(--text-faint);
+  font-weight: 600;
+}
+
+.fingerNums {
+  display: flex;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-lg);
+  font-weight: 800;
+}
+
+/* Afinação: distância entre cordas -------------------------------------- */
+
+.tuning {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.tuningItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.tuningNote {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elev-2);
+  font-weight: 800;
+}
+
+.tuningNoteHot {
+  border-color: var(--lesson-shift);
+  color: var(--lesson-shift);
+}
+
+.tuningGap {
+  padding: 0 var(--space-1);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+.tuningGapHot {
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--lesson-shift);
+  color: var(--fn-ink);
+}
+
+/* Fechamento --------------------------------------------------------------- */
+
+.wrapUp {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+@media (min-width: 960px) {
+  .wrapUp {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+  }
+}
+
+.wrapUp .sectionTitle {
+  margin-bottom: var(--space-3);
+}
+
+.routine {
+  list-style: none;
+  display: grid;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.routine li {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.routineDay {
+  font-weight: 750;
+  color: var(--accent);
+}
+
+/* Braço ------------------------------------------------------------------- */
+
+.scroller {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius-md);
+  scrollbar-width: thin;
+}
+
+.neck {
+  display: block;
+  height: auto;
+  user-select: none;
+}
+
+.neckZoom {
+  width: 100%;
+  max-width: 420px;
+}
+
+.neckFull {
+  width: 100%;
+  min-width: 680px;
+}
+
+.wood {
+  fill: var(--fretboard-wood);
+}
+
+.band {
+  fill: color-mix(in srgb, var(--lesson-shift) 16%, transparent);
+}
+
+.inlay {
+  fill: var(--fretboard-inlay);
+}
+
+.nut {
+  stroke: var(--diagram-nut);
+  stroke-width: 4;
+}
+
+.fret {
+  stroke: var(--diagram-line);
+  stroke-width: 1.5;
+}
+
+.string {
+  stroke: color-mix(in srgb, var(--diagram-line) 70%, var(--text));
+}
+
+.stringName,
+.fretNumber {
+  fill: var(--text-faint);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.dotGroup {
+  transition: opacity var(--dur) var(--ease);
+}
+
+.faint {
+  opacity: 0.35;
+}
+
+.dot {
+  fill: var(--diagram-dot);
+  stroke: var(--diagram-dot);
+  stroke-width: 1.5;
+  transition:
+    fill var(--dur-fast) var(--ease),
+    stroke-width var(--dur-fast) var(--ease);
+}
+
+.dotRoot {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+.playing .dot {
+  fill: var(--accent-strong);
+  stroke: var(--text);
+  stroke-width: 4;
+}
+
+.dotText {
+  fill: var(--diagram-dot-text);
+  font-size: 11px;
+  font-weight: 800;
+  pointer-events: none;
+}
+
+.dotTextRoot {
+  fill: var(--accent-contrast);
+}
+
+.playing .dotText {
+  fill: var(--accent-contrast);
+}
+
+.shiftRing {
+  fill: none;
+  stroke: var(--lesson-shift);
+  stroke-width: 2;
+  stroke-dasharray: 3 3;
+}
+
+/* Legenda ------------------------------------------------------------------ */
+
+.legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.legendDot {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-pill);
+  background: var(--diagram-dot);
+}
+
+.legendRoot {
+  background: var(--accent);
+}
+
+.legendShift {
+  background: transparent;
+  border: 2px dashed var(--lesson-shift);
+}

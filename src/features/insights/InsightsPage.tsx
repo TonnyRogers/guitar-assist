@@ -1,4 +1,7 @@
 import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { lessonLink } from '@/app/routes';
+import { LESSONS } from '@/content/lessons';
 import { CATEGORY_LABEL, INSIGHTS, type InsightCategory } from '@/content/insights';
 import { cx } from '@/lib/format';
 import { PageHeader } from '@/ui/Card';
@@ -26,6 +29,29 @@ export default function InsightsPage() {
         title="Técnicas de quem domina o instrumento"
         lead="Técnica, timbre, teoria aplicada e método de estudo, cada um com o porquê e um exercício para começar hoje."
       />
+
+      <section aria-labelledby="aulas" className={s.lessons}>
+        <h2 id="aulas" className={s.lessonsTitle}>
+          Aulas guiadas
+        </h2>
+        <ul className={s.lessonList}>
+          {LESSONS.map((lesson) => (
+            <li key={lesson.slug}>
+              <Link to={lessonLink(lesson.slug)} className={s.lesson}>
+                <span className={s.meta}>
+                  <span className={s.category}>Aula</span>
+                  <span className={s.attribution}>{lesson.minutes} min</span>
+                </span>
+                <span className={s.title}>{lesson.title}</span>
+                <span className={s.summary}>{lesson.summary}</span>
+                <span className={s.lessonCta}>
+                  Começar a aula <Icon name="arrowRight" size={16} />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <div className={s.toolbar}>
         <SegmentedControl label="Categoria" value={filter} onChange={setFilter} options={FILTERS} />
