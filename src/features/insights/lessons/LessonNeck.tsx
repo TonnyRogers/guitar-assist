@@ -15,10 +15,12 @@ export interface NeckDot {
   readonly active?: boolean;
   /** Nota deslocada uma casa pela passagem Sol → Si. */
   readonly shifted?: boolean;
+  /** Anel de destaque (ex.: nota compartilhada entre dois blocos). */
+  readonly marked?: boolean;
 }
 
 interface Props {
-  /** Primeira e última casa exibidas (a pestana do capotraste aparece quando `first` = 1). */
+  /** Primeira e última casa exibidas. Com `first` = 0 aparece a coluna das cordas soltas antes da pestana. */
   first: number;
   last: number;
   dots: readonly NeckDot[];
@@ -29,16 +31,19 @@ interface Props {
   variant?: 'zoom' | 'full';
   /** Casas que devem ficar visíveis: o braço inteiro rola até elas no celular. */
   focus?: readonly [number, number];
+  /** Moldura sobre um trecho de casas (inclusive), com rótulo opcional acima. */
+  box?: { readonly from: number; readonly to: number; readonly label?: string };
 }
 
 const GAP = 24;
 const PAD_L = 30;
 const PAD_R = 10;
 const PAD_T = 16;
+const BOX_T = 14;
 const PAD_B = 26;
 
 /** Trecho do braço com pontos numerados — base visual das aulas. */
-export const LessonNeck = memo(function LessonNeck({ first, last, dots, label, band, variant = 'zoom', focus }: Props) {
+export const LessonNeck = memo(function LessonNeck({ first, last, dots, label, band, variant = 'zoom', focus, box }: Props) {
   const leftHanded = usePrefs((st) => st.leftHanded);
   const zoom = variant === 'zoom';
   const fretW = zoom ? 54 : 46;
@@ -46,13 +51,20 @@ export const LessonNeck = memo(function LessonNeck({ first, last, dots, label, b
   const n = STANDARD_TUNING.strings.length;
   const cols = last - first + 1;
   const width = PAD_L + fretW * cols + PAD_R;
-  const height = PAD_T + GAP * (n - 1) + PAD_B;
+  const top = PAD_T + (box?.label ? BOX_T : 0);
+  const height = top + GAP * (n - 1) + PAD_B;
+  // Com a coluna da casa 0, a madeira começa depois dela.
+  const woodCols = first === 0 ? cols - 1 : cols;
+  const woodStart = PAD_L + (cols - woodCols) * fretW;
 
   const mirror = (x: number) => (leftHanded ? width - x : x);
   const xOfFret = (fret: number) => mirror(PAD_L + (fret - first + 0.5) * fretW);
-  const yOfString = (string: number) => PAD_T + (n - 1 - string) * GAP;
+  const yOfString = (string: number) => top + (n - 1 - string) * GAP;
   const left = mirror(leftHanded ? PAD_L + fretW * cols : PAD_L);
-  const midY = PAD_T + (GAP * (n - 1)) / 2;
+  const woodLeft = leftHanded ? width - (woodStart + fretW * woodCols) : woodStart;
+  const midY = top + (GAP * (n - 1)) / 2;
+  const boxLeft = box ? Math.min(mirror(PAD_L + (box.from - first) * fretW), mirror(PAD_L + (box.to - first + 1) * fretW)) : 0;
+  const boxW = box ? (box.to - box.from + 1) * fretW : 0;
   const frets = Array.from({ length: cols }, (_, k) => first + k);
   const numbered = zoom ? frets : frets.filter((f) => FRET_INLAYS.includes(f));
 
@@ -75,7 +87,7 @@ export const LessonNeck = memo(function LessonNeck({ first, last, dots, label, b
       role="img"
       aria-label={label}
     >
-      <rect x={left} y={PAD_T - 7} width={fretW * cols} height={GAP * (n - 1) + 14} rx={4} className={s.wood} />
+      <rect x={woodLeft} y={top - 7} width={fretW * woodCols} height={GAP * (n - 1) + 14} rx={4} className={s.wood} />
       {band && (
         <rect
           x={left}
@@ -90,8 +102,8 @@ export const LessonNeck = memo(function LessonNeck({ first, last, dots, label, b
         .map((f) =>
           f % 12 === 0 ? (
             <g key={f}>
-              <circle cx={xOfFret(f)} cy={PAD_T + GAP * 1.5} r={4} className={s.inlay} />
-              <circle cx={xOfFret(f)} cy={PAD_T + GAP * 3.5} r={4} className={s.inlay} />
+              <circle cx={xOfFret(f)} cy={top + GAP * 1.5} r={4} className={s.inlay} />
+              <circle cx={xOfFret(f)} cy={top + GAP * 3.5} r={4} className={s.inlay} />
             </g>
           ) : (
             <circle key={f} cx={xOfFret(f)} cy={midY} r={4} className={s.inlay} />
@@ -102,9 +114,9 @@ export const LessonNeck = memo(function LessonNeck({ first, last, dots, label, b
           key={k}
           x1={mirror(PAD_L + k * fretW)}
           x2={mirror(PAD_L + k * fretW)}
-          y1={PAD_T - 7}
-          y2={PAD_T + GAP * (n - 1) + 7}
-          className={k === 0 && first === 1 ? s.nut : s.fret}
+          y1={top - 7}
+          y2={top + GAP * (n - 1) + 7}
+          className={(k === 0 && first === 1) || (k === 1 && first === 0) ? s.nut : k === 0 && first === 0 ? s.openEdge : s.fret}
         />
       ))}
       {STANDARD_TUNING.strings.map((_, i) => (
@@ -127,8 +139,19 @@ export const LessonNeck = memo(function LessonNeck({ first, last, dots, label, b
           {f}
         </text>
       ))}
+      {box && (
+        <g>
+          <rect x={boxLeft + 2} y={top - 11} width={boxW - 4} height={GAP * (n - 1) + 22} rx={8} className={s.box} />
+          {box.label && (
+            <text x={boxLeft + boxW / 2} y={top - 16} className={s.boxLabel} textAnchor="middle">
+              {box.label}
+            </text>
+          )}
+        </g>
+      )}
       {dots.map((d) => (
         <g key={`${d.string}-${d.fret}`} className={cx(s.dotGroup, d.faint && s.faint, d.active && s.playing)}>
+          {d.marked && <circle cx={xOfFret(d.fret)} cy={yOfString(d.string)} r={r + 4} className={s.markRing} />}
           {d.shifted && <circle cx={xOfFret(d.fret)} cy={yOfString(d.string)} r={r + 4} className={s.shiftRing} />}
           <circle cx={xOfFret(d.fret)} cy={yOfString(d.string)} r={r} className={cx(s.dot, d.root && s.dotRoot)} />
           {d.text && (
@@ -149,8 +172,13 @@ export const LessonNeck = memo(function LessonNeck({ first, last, dots, label, b
 
   if (zoom) return svg;
   return (
-    <div ref={scroller} className={s.scroller} tabIndex={0} role="region" aria-label={`${label} (role para os lados)`}>
-      {svg}
+    <div className={s.scrollWrap}>
+      <div ref={scroller} className={s.scroller} tabIndex={0} role="region" aria-label={`${label} (role para os lados)`}>
+        {svg}
+      </div>
+      <p className={s.swipeHint} aria-hidden="true">
+        ← arraste para ver o braço inteiro →
+      </p>
     </div>
   );
 });

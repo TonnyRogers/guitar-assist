@@ -2,12 +2,14 @@ import type { ComponentType } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ROUTES } from '@/app/routes';
 import { Icon } from '@/ui/Icon';
+import { NoteMapLesson } from './NoteMapLesson';
 import { PentatonicLesson } from './PentatonicLesson';
 import s from './Lesson.module.css';
 
 /** Componente de cada aula, pelo slug de `LESSONS` (content/lessons.ts). */
 const LESSON_COMPONENTS: Record<string, ComponentType> = {
   'pentatonica-por-oitavas': PentatonicLesson,
+  'mapa-da-nota-em-5-blocos': NoteMapLesson,
 };
 
 export default function LessonPage() {
