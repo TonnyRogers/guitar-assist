@@ -105,7 +105,7 @@ fixo nos componentes. Antes de usar um token novo, adicione-o nos dois temas.
 - Nunca importe `SynthEngine` ou `SampleEngine` estaticamente: isso os colocaria no bundle inicial.
 - Toque sempre via `hooks/usePlayback.ts`: `playChord(id, midi, opts)`, `playSequence`,
   `stopPlayback`, ou o componente `ui/PlayButton`.
-- Os `id`s identificam o que está tocando (prefixos em uso: `deg:`, `prog:`, `v:`, `a:`).
+- Os `id`s identificam o que está tocando (prefixos em uso: `deg:`, `prog:`, `v:`, `a:`, `lesson:`).
 - As notas MIDI de um acorde saem de `voicingMidi(defaultVoicing(chord))`.
 
 **Conteúdo** (`src/content/`).
@@ -124,6 +124,7 @@ fixo nos componentes. Antes de usar um token novo, adicione-o nos dois temas.
 | Texto da explicação tons/semitons e terças | `content/fieldTheory.ts` (fórmulas, regras das tríades e das sétimas). Os números vêm de `scaleSteps()` e de `ChordTone.interval.semitones`; não os escreva à mão no componente. |
 | Nova afinação | Crie um `Tuning` em `core/fretboard/tuning.ts`; `getVoicings(chord, { tuning })` e `chordToneMap` já aceitam. Os diagramas assumem 6 cordas. |
 | Nova tela | `features/<nome>/<Nome>Page.tsx` (default export) + rota em `app/routes.ts` + `lazy()` e `<Route>` em `App.tsx` + item no `NAV` de `Layout.tsx`. |
+| Nova aula guiada | Resumo em `LESSONS` (`content/lessons.ts`), textos em `content/<aula>.ts` e o componente em `features/insights/lessons/`, registrado pelo slug em `LESSON_COMPONENTS` (`LessonPage.tsx`). A rota `/insights/aulas/:slug` já existe; use `lessonLink()`. Diagramas de trecho do braço: `LessonNeck`. Escalas por células de uma oitava: `octaveCells`/`chainCells` (`core/fretboard/octaveCells.ts`). |
 | Novo ícone | Adicione o path em `PATHS` de `ui/Icon.tsx` (viewBox 24, traço `currentColor`). |
 | Samples de áudio reais | `docs/audio-samples.md` e `config/audio.ts`. |
 

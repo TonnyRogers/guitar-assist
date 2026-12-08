@@ -66,6 +66,8 @@
   --diagram-dot-text: #0d0e11;
   --fretboard-wood: #17130f;
   --fretboard-inlay: #3a332b;
+  /* Aulas: notas deslocadas (corda Sol → Si) e faixa de destaque entre cordas. */
+  --lesson-shift: #f2766a;
 
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
   --shadow-md: 0 8px 24px rgb(0 0 0 / 0.35);
@@ -99,6 +101,7 @@
   --diagram-dot-text: #fffdf9;
   --fretboard-wood: #efe6d6;
   --fretboard-inlay: #d8ccb6;
+  --lesson-shift: #cf4538;
 
   --shadow-sm: 0 1px 2px rgb(60 40 10 / 0.08);
   --shadow-md: 0 8px 24px rgb(60 40 10 / 0.1);

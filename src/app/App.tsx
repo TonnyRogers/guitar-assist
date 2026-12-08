@@ -9,6 +9,7 @@ const HarmonicFieldPage = lazy(() => import('@/features/harmonic-field/HarmonicF
 const PracticePage = lazy(() => import('@/features/practice/PracticePage'));
 const ChordExplorerPage = lazy(() => import('@/features/chord-explorer/ChordExplorerPage'));
 const InsightsPage = lazy(() => import('@/features/insights/InsightsPage'));
+const LessonPage = lazy(() => import('@/features/insights/lessons/LessonPage'));
 
 function useThemeSync() {
   const theme = usePrefs((s) => s.theme);
@@ -29,6 +30,7 @@ export function App() {
           <Route path={ROUTES.practice} element={<PracticePage />} />
           <Route path={ROUTES.chords} element={<ChordExplorerPage />} />
           <Route path={ROUTES.insights} element={<InsightsPage />} />
+          <Route path={ROUTES.lesson} element={<LessonPage />} />
           <Route path="*" element={<Navigate to={ROUTES.harmonicField} replace />} />
         </Route>
       </Routes>
