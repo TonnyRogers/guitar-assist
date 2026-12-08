@@ -1,24 +1,14 @@
 import { useMemo, useState } from 'react';
 import { LESSON_SCALE_ORDER, LESSON_SCALES, LESSON_TEXT as T, type LessonScaleId } from '@/content/pentatonicLesson';
 import { chainCells, octaveCells, STANDARD_TUNING, stringNumber, type CellNote, type OctaveCell } from '@/core/fretboard';
-import {
-  chromaticTonics,
-  mod,
-  noteName,
-  normalizeTonic,
-  parseInterval,
-  parseTonicOrDefault,
-  pitchClass,
-  semitonesToTonesPt,
-  transpose,
-} from '@/core/theory';
-import { usePlayback } from '@/hooks/usePlayback';
+import { mod, noteName, normalizeTonic, parseInterval, parseTonicOrDefault, pitchClass, semitonesToTonesPt, transpose } from '@/core/theory';
 import { cx, formatInterval, formatNote } from '@/lib/format';
-import { Button } from '@/ui/Button';
 import { Card, PageHeader } from '@/ui/Card';
 import { Icon } from '@/ui/Icon';
 import { SegmentedControl } from '@/ui/SegmentedControl';
 import { LessonNeck, type NeckDot } from './LessonNeck';
+import { PlayToggle, StepTitle, TonicPicker } from './LessonParts';
+import { upAndDown, useNotePlayer } from './useNotePlayer';
 import s from './Lesson.module.css';
 
 type LabelMode = 'finger' | 'degree' | 'note';
@@ -35,27 +25,6 @@ const B_STRING = 4;
 
 const ordinal = (string: number) => `${stringNumber(string)}ª`;
 const cellName = (c: OctaveCell) => `${ordinal(c.rootString)} corda, casa ${c.rootFret}`;
-
-/** Sobe e desce a célula: índices das notas na ordem de reprodução. */
-const upAndDown = (count: number) => [...Array.from({ length: count }, (_, i) => i), ...Array.from({ length: count - 1 }, (_, i) => count - 2 - i)];
-
-/** Toca uma sequência de notas e informa qual está soando. */
-function useNotePlayer(id: string, notes: readonly CellNote[], order: readonly number[]) {
-  const { playingId, step, playSequence, stop } = usePlayback();
-  const playing = playingId === id;
-  const activeIndex = playing && step >= 0 ? order[step] : -1;
-  const toggle = () =>
-    playing ? stop() : void playSequence(id, order.map((i) => [notes[i].midi]), { bpm: 120, beatsPerChord: 1 });
-  return { playing, activeIndex, toggle };
-}
-
-function PlayToggle({ playing, onClick, children }: { playing: boolean; onClick: () => void; children: string }) {
-  return (
-    <Button size="sm" icon={playing ? 'stop' : 'play'} aria-pressed={playing} onClick={onClick}>
-      {playing ? 'Parar' : children}
-    </Button>
-  );
-}
 
 /** Sequência de dedos agrupada por corda: "6ª 1 4 · 5ª 1 3 · …" */
 function FingerChips({ cell }: { cell: OctaveCell }) {
@@ -162,26 +131,15 @@ export function PentatonicLesson() {
           onChange={changeScale}
           options={LESSON_SCALE_ORDER.map((id) => ({ value: id, label: LESSON_SCALES[id].short, title: LESSON_SCALES[id].name }))}
         />
-        <div role="group" aria-label="Tônica" className={s.tonics}>
-          {chromaticTonics(scale.spelling).map((t) => {
-            const active = pitchClass(parseTonicOrDefault(t)) === tonicPc;
-            return (
-              <button
-                key={t}
-                type="button"
-                aria-pressed={active}
-                className={cx(s.tonic, active && s.tonicActive)}
-                onClick={() => {
-                  setTonicName(t);
-                  setCellId(null);
-                }}
-              >
-                {formatNote(t)}
-                {minor && <span className={s.tonicMinor}>m</span>}
-              </button>
-            );
-          })}
-        </div>
+        <TonicPicker
+          spelling={scale.spelling}
+          minor={minor}
+          value={tonicName}
+          onChange={(t) => {
+            setTonicName(t);
+            setCellId(null);
+          }}
+        />
         <p className={s.scaleBlurb}>
           <strong>
             {scale.name} de {keyName}:
@@ -415,20 +373,6 @@ export function PentatonicLesson() {
         </Card>
       </div>
     </div>
-  );
-}
-
-function StepTitle({ n, id, title }: { n: number; id: string; title: string }) {
-  return (
-    <h2 id={id} className={s.stepTitle}>
-      <span className={s.stepNumber} aria-hidden="true">
-        {n}
-      </span>
-      <span>
-        <span className="visually-hidden">Passo {n}: </span>
-        {title}
-      </span>
-    </h2>
   );
 }
 

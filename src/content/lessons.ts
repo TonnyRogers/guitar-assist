@@ -20,4 +20,12 @@ export const LESSONS: readonly LessonSummary[] = [
     minutes: 10,
     tags: ['escalas', 'pentatônica', 'memorização'],
   },
+  {
+    slug: 'mapa-da-nota-em-5-blocos',
+    title: 'Ache qualquer nota no braço com 5 blocos',
+    summary:
+      'As posições de uma nota formam sempre os mesmos 5 blocos, na ordem C → A → G → E → D. Aprenda o desenho em Dó e ele vale para todas as outras notas.',
+    minutes: 10,
+    tags: ['mapa do braço', 'notas', 'CAGED'],
+  },
 ];
