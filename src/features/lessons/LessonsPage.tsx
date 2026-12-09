@@ -29,8 +29,8 @@ export default function LessonsPage() {
     <div className={s.page}>
       <PageHeader
         eyebrow="Aulas"
-        title="Do mapa do braço à improvisação"
-        lead="Uma trilha em ordem: primeiro onde estão as notas, depois como elas se relacionam e, por fim, escalas. Cada aula tem objetivos, plano de estudo com critério de conclusão e um teste rápido."
+        title="Dos primeiros acordes à improvisação"
+        lead="Uma trilha em ordem: acordes, depois onde estão as notas, como elas se relacionam e, por fim, escalas. Cada aula tem objetivos, plano de estudo com critério de conclusão e um teste rápido."
       />
 
       <Card as="section" aria-labelledby="como-estudar" className={s.howTo}>

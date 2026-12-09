@@ -1,12 +1,73 @@
 import type { ReactNode } from 'react';
+import { usePrefs } from '@/app/store';
 import type { LessonSummary } from '@/content/lessons';
-import { chromaticTonics, parseTonicOrDefault, pitchClass, type FieldMode } from '@/core/theory';
-import { cx, formatNote } from '@/lib/format';
+import { voicingMidi, type Voicing } from '@/core/fretboard';
+import { chromaticTonics, parseTonicOrDefault, pitchClass, type Chord, type FieldMode } from '@/core/theory';
+import { cx, formatChord, formatInterval, formatNote } from '@/lib/format';
 import { Button } from '@/ui/Button';
 import { Card } from '@/ui/Card';
+import { ChordDiagram } from '@/ui/ChordDiagram';
 import { Icon } from '@/ui/Icon';
+import { PlayButton } from '@/ui/PlayButton';
 import { lessonStatus, useLessonProgress } from './progress';
 import s from './Lesson.module.css';
+
+/** Perguntas frequentes em acordeão nativo (<details>): acessível sem JavaScript extra. */
+export function Faq({ title, items }: { title: string; items: readonly { readonly q: string; readonly a: string }[] }) {
+  return (
+    <section className={s.section} aria-labelledby="aula-faq">
+      <h2 id="aula-faq" className={s.sectionTitle}>
+        {title}
+      </h2>
+      <div className={s.faq}>
+        {items.map((item) => (
+          <details key={item.q} className={s.faqItem}>
+            <summary>
+              {item.q}
+              <Icon name="chevronDown" size={18} className={s.faqChevron} />
+            </summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+interface ChordCardProps {
+  voicing: Voicing;
+  chord: Chord;
+  title: string;
+  /** Linha curta abaixo do título (ex.: "Mini-pestana"). */
+  subtitle?: string;
+  children?: ReactNode;
+  badge?: string;
+  playId: string;
+  highlight?: boolean;
+}
+
+/** Diagrama de acorde + botão de ouvir + texto explicativo. */
+export function ChordCard({ voicing, chord, title, subtitle, children, badge, playId, highlight }: ChordCardProps) {
+  const leftHanded = usePrefs((st) => st.leftHanded);
+  const bassLabel = voicing.bass.label === '1' ? 'Fundamental no baixo' : `Baixo: ${formatInterval(voicing.bass.label)} do acorde`;
+  return (
+    <article className={cx(s.chordCard, highlight && s.chordCardHighlight)}>
+      <header className={s.chordCardHead}>
+        <span>
+          <strong className={s.chordCardTitle}>{title}</strong>
+          {subtitle && <span className={s.chordCardSub}>{subtitle}</span>}
+        </span>
+        {badge && <span className={s.chordBadge}>{badge}</span>}
+      </header>
+      <ChordDiagram voicing={voicing} labelMode="finger" leftHanded={leftHanded} title={`${formatChord(chord)}: ${title}`} className={s.chordCardDiagram} />
+      <p className={s.chordCardMeta}>
+        {voicing.frets.map((f) => (f === null ? 'x' : f)).join('-')} · {bassLabel}
+      </p>
+      {children && <div className={s.chordCardText}>{children}</div>}
+      <PlayButton id={playId} midi={voicingMidi(voicing)} label={`Ouvir ${formatChord(chord)} (${title})`} size="sm" options={{ strumMs: 40 }} />
+    </article>
+  );
+}
 
 /** Barra de progresso com texto ("3 de 6 etapas"). */
 export function ProgressBar({ done, total, label }: { done: number; total: number; label: string }) {

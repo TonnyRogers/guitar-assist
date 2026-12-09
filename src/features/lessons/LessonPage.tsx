@@ -4,6 +4,8 @@ import { lessonLink, ROUTES } from '@/app/routes';
 import { LESSONS } from '@/content/lessons';
 import { cx } from '@/lib/format';
 import { Icon } from '@/ui/Icon';
+import { BarreLesson } from './BarreLesson';
+import { HardChordsLesson } from './HardChordsLesson';
 import { IntervalColumnsLesson } from './IntervalColumnsLesson';
 import { NoteMapLesson } from './NoteMapLesson';
 import { PentatonicLesson } from './PentatonicLesson';
@@ -12,6 +14,8 @@ import s from './Lesson.module.css';
 
 /** Componente de cada aula, pelo slug de `LESSONS` (content/lessons.ts). */
 const LESSON_COMPONENTS: Record<string, ComponentType<LessonProps>> = {
+  'acordes-dificeis-sem-pestana': HardChordsLesson,
+  'dominando-a-pestana': BarreLesson,
   'mapa-da-nota-em-5-blocos': NoteMapLesson,
   'intervalos-na-mesma-casa': IntervalColumnsLesson,
   'pentatonica-por-oitavas': PentatonicLesson,

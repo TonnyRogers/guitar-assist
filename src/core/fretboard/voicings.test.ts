@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildChord, CHORD_QUALITIES, parseChordSymbol, parseNote } from '../theory';
-import { defaultVoicing, getVoicings, isPlayable, selectVoicings } from './voicings';
+import { defaultVoicing, findVoicing, getVoicings, indexOnlyStrings, isPlayable, selectVoicings } from './voicings';
 
 const chord = (s: string) => {
   const c = parseChordSymbol(s);
@@ -60,5 +60,27 @@ describe('gerador de digitações', () => {
     const list = selectVoicings(getVoicings(chord('G7')), (v) => v.tags.includes('rootBass'), 12);
     expect(list.length).toBeGreaterThan(3);
     expect(list.every((v) => v.tags.includes('rootBass'))).toBe(true);
+  });
+});
+
+describe('findVoicing e indexOnlyStrings', () => {
+  it('acha a forma pedida com dedilhado e pestana do gerador', () => {
+    const f = findVoicing(chord('F'), [1, 3, 3, 2, 1, 1])!;
+    expect(f.barre?.fret).toBe(1);
+    expect(f.fingers).toEqual([1, 3, 4, 2, 1, 1]);
+    expect(findVoicing(chord('F'), [0, 0, 0, 0, 0, 0])).toBeNull();
+  });
+
+  it('F com pestana: o indicador sozinho só segura as cordas 6, 2 e 1', () => {
+    expect(indexOnlyStrings(findVoicing(chord('F'), [1, 3, 3, 2, 1, 1])!)).toEqual([0, 4, 5]);
+  });
+
+  it('Fm (forma de E menor): também a 3ª corda', () => {
+    expect(indexOnlyStrings(findVoicing(chord('Fm'), [1, 3, 3, 1, 1, 1])!)).toEqual([0, 3, 4, 5]);
+  });
+
+  it('Bb (forma de A): cordas 5 e 1; sem pestana, nenhuma', () => {
+    expect(indexOnlyStrings(findVoicing(chord('Bb'), [null, 1, 3, 3, 3, 1])!)).toEqual([1, 5]);
+    expect(indexOnlyStrings(findVoicing(chord('C'), [null, 3, 2, 0, 1, 0])!)).toEqual([]);
   });
 });
