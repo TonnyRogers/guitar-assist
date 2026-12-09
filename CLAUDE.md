@@ -112,6 +112,13 @@ fixo nos componentes. Antes de usar um token novo, adicione-o nos dois temas.
 - Texto em pt-BR, frases curtas e práticas, sempre com um exercício acionável.
 - Em `insights.ts`, só preencha `attribution` quando a associação músico↔técnica for amplamente
   documentada. Caso contrário, deixe como princípio geral. Nunca invente citações.
+- **Aulas: sempre embasadas.** Todo conteúdo de aula se apoia em conhecimento enciclopédico, boas
+  práticas pedagógicas reconhecidas, orientações de profissionais com material publicado e estudos
+  revisados por pares. Registre as fontes (o que foi conferido e o que cada uma sustenta) em
+  `docs/fontes-das-aulas.md`, que traz também a política editorial completa. Sem fonte segura, o
+  texto diz "prática comum", nunca "comprovado". Formas, intervalos e posições citados são
+  validados em teste contra o core. Saúde: sem conduta clínica; diante de dor, oriente parar e
+  procurar um profissional de saúde.
 
 ## Receitas
 

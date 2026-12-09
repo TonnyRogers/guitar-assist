@@ -5,3 +5,4 @@ export * from './chords';
 export * from './harmonicField';
 export * from './keys';
 export * from './progressions';
+export * from './capo';

@@ -907,6 +907,307 @@
   background: color-mix(in srgb, var(--lesson-wrong) 10%, var(--bg-elev-2));
 }
 
+/* Cartão de acorde ------------------------------------------------------------ */
+
+.chordGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+@media (min-width: 820px) {
+  .chordGrid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+}
+
+.chordCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  align-content: start;
+  justify-items: start;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-elev-2);
+  transition: border-color var(--dur) var(--ease);
+}
+
+.chordCardHighlight {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg-elev-2));
+}
+
+.chordCardHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-2);
+  width: 100%;
+}
+
+.chordCardTitle {
+  display: block;
+  font-size: var(--text-lg);
+  font-weight: 800;
+}
+
+.chordCardSub {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.chordBadge {
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  font-size: var(--text-xs);
+  font-weight: 650;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.chordCardDiagram {
+  justify-self: center;
+  width: 100%;
+  max-width: 180px;
+}
+
+.chordCardMeta {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-faint);
+}
+
+.chordCardText {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+/* Pestana: quem aperta cada corda ------------------------------------------- */
+
+.barreLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+@media (min-width: 820px) {
+  .barreLayout {
+    grid-template-columns: minmax(200px, 240px) minmax(0, 1fr);
+  }
+}
+
+.stringRoles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.roleList {
+  list-style: none;
+  display: grid;
+  gap: var(--space-1);
+}
+
+.roleRow {
+  appearance: none;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: var(--tap);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-elev-2);
+  text-align: left;
+  cursor: pointer;
+}
+
+.roleRowIndex {
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
+}
+
+.roleRowActive {
+  border-color: var(--lesson-wrong);
+  background: color-mix(in srgb, var(--lesson-wrong) 10%, var(--bg-elev-2));
+}
+
+.roleString {
+  font-weight: 800;
+}
+
+.roleLabel {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.roleRowIndex .roleLabel {
+  color: var(--text);
+  font-weight: 650;
+}
+
+.roleAction {
+  font-size: var(--text-xs);
+  font-weight: 650;
+  color: var(--accent);
+}
+
+.diagnosis {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--lesson-wrong);
+  background: color-mix(in srgb, var(--lesson-wrong) 8%, var(--bg-elev-2));
+  font-size: var(--text-sm);
+}
+
+/* Técnica numerada ------------------------------------------------------------- */
+
+.technique {
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+@media (min-width: 820px) {
+  .technique {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.techniqueItem {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.techniqueItem strong {
+  color: var(--text);
+}
+
+.techniqueNumber {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 800;
+}
+
+/* Capotraste ------------------------------------------------------------------- */
+
+.capoList {
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.capoOption {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-elev-2);
+}
+
+.capoBest {
+  border-color: var(--lesson-right);
+  background: color-mix(in srgb, var(--lesson-right) 9%, var(--bg-elev-2));
+}
+
+.capoFret {
+  font-weight: 800;
+}
+
+.capoShapes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.capoShape {
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--border-strong);
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.capoShapeEasy {
+  border-style: solid;
+  border-color: var(--lesson-right);
+  color: var(--text);
+}
+
+.capoScore {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+/* Perguntas frequentes ------------------------------------------------------- */
+
+.faq {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.faqItem {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+}
+
+.faqItem summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--tap);
+  padding: var(--space-2) var(--space-4);
+  font-weight: 650;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faqItem summary::-webkit-details-marker {
+  display: none;
+}
+
+.faqChevron {
+  flex: none;
+  color: var(--text-faint);
+  transition: transform var(--dur) var(--ease);
+}
+
+.faqItem[open] .faqChevron {
+  transform: rotate(180deg);
+}
+
+.faqItem p {
+  padding: 0 var(--space-4) var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  max-width: 760px;
+}
+
 /* Navegação da trilha ------------------------------------------------------------ */
 
 .lessonTop {

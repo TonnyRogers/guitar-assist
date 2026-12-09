@@ -38,8 +38,112 @@ export const QUIZ_STREAK_GOAL = 5;
 /** Id do item de progresso do teste rápido (somado aos itens do plano). */
 export const QUIZ_ITEM_ID = 'quiz';
 
-/** Em ordem de estudo: onde estão as notas → como elas se relacionam → escalas. */
+/** Em ordem de estudo: acordes → onde estão as notas → como elas se relacionam → escalas. */
 export const LESSONS: readonly LessonSummary[] = [
+  {
+    slug: 'acordes-dificeis-sem-pestana',
+    title: 'Acordes difíceis sem sofrimento',
+    summary:
+      'F, Bm, B, Bb, F#m e C#m não cabem na mão? Toque versões com menos cordas, use o capotraste ou troque por um acorde vizinho, e continue tocando a música.',
+    minutes: 9,
+    tags: ['acordes', 'iniciante', 'capotraste'],
+    goals: [
+      'Tocar F, Bm, B, Bb, F#m e C#m sem pestana completa.',
+      'Escolher a casa do capotraste para tocar uma música com formas abertas.',
+      'Saber quando uma substituição (como F7M no lugar de F) combina com a música.',
+    ],
+    plan: [
+      {
+        id: 'reduzidas',
+        title: 'Versões reduzidas',
+        text: 'Aprenda a versão de três dedos de F e de Bm. Toque cada uma e confira se todas as cordas soam.',
+        done: 'Pronto quando as duas soarem limpas, 5 vezes seguidas.',
+      },
+      {
+        id: 'trocas',
+        title: 'Trocas com acordes abertos',
+        text: 'Alterne C ↔ F (três dedos) e G ↔ Bm (sem a 1ª corda), um acorde a cada 4 tempos, a 60 bpm.',
+        done: 'Pronto quando trocar sem parar o metrônomo por 1 minuto.',
+      },
+      {
+        id: 'capo',
+        title: 'Capotraste na prática',
+        text: 'Escolha uma música em Sib ou Mib maior, ache a casa do capo na aula e toque com as formas abertas.',
+        done: 'Pronto quando tocar a música inteira com o capo, sem consultar a cifra original.',
+      },
+      {
+        id: 'substituicoes',
+        title: 'Ouvido nas substituições',
+        text: 'Toque F e depois F7M, Bm e depois Bm7, sobre a mesma melodia (cantada ou gravada).',
+        done: 'Pronto quando souber dizer, de ouvido, em qual trecho a substituição combina.',
+      },
+      {
+        id: 'musica',
+        title: 'Uma música do começo ao fim',
+        text: 'Escolha uma música que você travava por causa de um acorde difícil e toque-a usando a melhor alternativa.',
+        done: 'Pronto quando tocar a música inteira sem parar.',
+      },
+    ],
+    mistakes: [
+      'Achar que a versão reduzida é "errada". Se as notas do acorde estão lá, o acorde está certo.',
+      'Deixar cordas abafadas soarem. Nas versões reduzidas, abafe as cordas marcadas com x (com a ponta de um dedo ou sem tocá-las).',
+      'Usar o capo e esquecer de transpor: com o capo, você lê as formas, não os acordes que soam.',
+    ],
+    nextStep:
+      'Quando pegar uma cifra nova, marque os acordes difíceis e decida antes de tocar: versão reduzida, capo ou substituição. Com o tempo, troque as alternativas pela pestana (próxima aula).',
+  },
+  {
+    slug: 'dominando-a-pestana',
+    title: 'Domine a pestana',
+    summary:
+      'Quatro formas móveis tocam qualquer acorde maior ou menor. Entenda onde o indicador realmente trabalha, ajuste a técnica e construa a pestana em etapas.',
+    minutes: 12,
+    tags: ['acordes', 'pestana', 'técnica'],
+    goals: [
+      'Tocar as formas de E e de A com pestana, maiores e menores, com todas as cordas soando.',
+      'Diagnosticar por que uma corda não soa e corrigir a posição.',
+      'Usar as formas móveis para tocar I, IV e V em qualquer tom.',
+    ],
+    plan: [
+      {
+        id: 'so-indicador',
+        title: 'Só o indicador',
+        text: 'Faça uma pestana só com o indicador na casa 5 e toque corda por corda, ajustando a posição até todas soarem.',
+        done: 'Pronto quando as 6 cordas soarem limpas, 5 vezes seguidas.',
+      },
+      {
+        id: 'aperta-solta',
+        title: 'Aperta e solta',
+        text: 'Monte a forma de E na casa 5. Aperte por 2 tempos e alivie por 2 tempos, sem tirar os dedos das cordas, a 60 bpm.',
+        done: 'Pronto quando fizer 1 minuto sem dor e sem trastejar.',
+      },
+      {
+        id: 'etapas-f',
+        title: 'O F em etapas',
+        text: 'Três dedos → mini-pestana → pestana completa. Só avance quando a etapa atual soar limpa.',
+        done: 'Pronto quando o F completo soar limpo, 5 vezes seguidas.',
+      },
+      {
+        id: 'troca-minuto',
+        title: 'Trocas de um minuto',
+        text: 'Conte quantas trocas limpas você faz em 1 minuto entre C e F, e entre Am e Bm. Anote o número.',
+        done: 'Pronto quando bater o seu próprio recorde em 3 dias seguidos.',
+      },
+      {
+        id: 'i-iv-v',
+        title: 'I, IV e V com pestana',
+        text: 'Escolha um tom na aula e toque I – IV – V – I com as formas de E e de A, 4 tempos cada, a 70 bpm.',
+        done: 'Pronto quando trocar sem parar o metrônomo em 2 tons diferentes.',
+      },
+    ],
+    mistakes: [
+      'Apertar com o polegar como um torno. A pressão vem da posição e do peso do braço.',
+      'Indicador chapado: as dobras dos dedos caem sobre as cordas. Role o dedo levemente para a lateral.',
+      'Treinar até doer. Sessões curtas, com pausas; dor aguda ou formigamento são sinal para parar.',
+    ],
+    nextStep:
+      'Em toda música nova, procure um acorde que você tocava em versão reduzida e experimente a versão com pestana. Com as formas de E e A, você toca qualquer cifra maior ou menor do braço.',
+  },
   {
     slug: 'mapa-da-nota-em-5-blocos',
     title: 'Ache qualquer nota no braço com 5 blocos',

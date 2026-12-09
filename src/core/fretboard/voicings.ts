@@ -282,6 +282,27 @@ export function defaultVoicing(chord: Chord, tuning: Tuning = STANDARD_TUNING): 
   return all.find((v) => v.tags.includes('rootBass') && v.maxFret <= 9) ?? all[0] ?? null;
 }
 
+/**
+ * Procura, entre as digitações geradas, a que tem exatamente estas casas
+ * (`null` = corda abafada). Serve para desenhar uma forma conhecida com o
+ * dedilhado e a pestana calculados pelo gerador. `null` se o gerador não a aceita.
+ */
+export function findVoicing(chord: Chord, frets: readonly (number | null)[], tuning: Tuning = STANDARD_TUNING): Voicing | null {
+  return (
+    getVoicings(chord, { tuning }).find((v) => v.frets.length === frets.length && v.frets.every((f, i) => f === frets[i])) ?? null
+  );
+}
+
+/**
+ * Cordas que só o indicador aperta numa pestana: as que ficam na casa da
+ * pestana, sem outro dedo à frente. É onde a pressão do indicador precisa
+ * ser firme; nas outras cordas, os demais dedos fazem o trabalho.
+ */
+export function indexOnlyStrings(v: Voicing): number[] {
+  if (!v.barre) return [];
+  return v.frets.flatMap((f, i) => (f === v.barre!.fret && i >= v.barre!.fromString && i <= v.barre!.toString ? [i] : []));
+}
+
 export function voicingMidi(v: Voicing): number[] {
   return v.notes.map((n) => n.midi);
 }

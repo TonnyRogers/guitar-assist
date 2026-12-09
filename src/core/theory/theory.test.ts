@@ -16,6 +16,8 @@ import {
   scaleSteps,
   semitonesToTonesPt,
   CHORD_QUALITIES,
+  capoOptions,
+  soundingPc,
 } from './index';
 
 const note = (s: string) => {
@@ -212,6 +214,42 @@ describe('cifras', () => {
 
   it('dim7 usa sétima diminuta (bb7)', () => {
     expect(buildChord(note('G#'), 'dim7').tones.map((t) => noteName(t.note))).toEqual(['G#', 'B', 'D', 'F']);
+  });
+});
+
+describe('capoOptions', () => {
+  const EASY = ['C', 'D', 'E', 'G', 'A', 'Am', 'Dm', 'Em'];
+  const I_V_vi_IV = (tonic: string) => {
+    const field = buildHarmonicField(note(tonic), 'major', 'triad');
+    return [0, 4, 5, 3].map((i) => field[i].chord);
+  };
+
+  it('Sib maior (Bb F Gm Eb): capo 3 com as formas G D Em C', () => {
+    const [best] = capoOptions(I_V_vi_IV('Bb'), EASY);
+    expect(best.capo).toBe(3);
+    expect(best.shapes).toEqual(['G', 'D', 'Em', 'C']);
+    expect(best.easy).toBe(4);
+  });
+
+  it('Si maior (B F# G#m E): capo 4 com G D Em C', () => {
+    expect(capoOptions(I_V_vi_IV('B'), EASY)[0]).toMatchObject({ capo: 4, shapes: ['G', 'D', 'Em', 'C'] });
+  });
+
+  it('Dó maior (C G Am F): sem capo são 3 fáceis; capo 5 (G D Em C) evita o F', () => {
+    const options = capoOptions(I_V_vi_IV('C'), EASY);
+    expect(options[0]).toMatchObject({ capo: 5, easy: 4 });
+    expect(options.find((o) => o.capo === 0)).toMatchObject({ shapes: ['C', 'G', 'Am', 'F'], easy: 3 });
+  });
+
+  it('no empate, o capo mais baixo vem primeiro', () => {
+    const options = capoOptions(I_V_vi_IV('Eb'), EASY);
+    expect(options[0].easy).toBeGreaterThanOrEqual(options[1].easy);
+    if (options[0].easy === options[1].easy) expect(options[0].capo).toBeLessThan(options[1].capo);
+  });
+
+  it('soundingPc: forma de G (7) com capo 3 soa Bb (10)', () => {
+    expect(soundingPc(7, 3)).toBe(10);
+    expect(soundingPc(9, 5)).toBe(2);
   });
 });
 
