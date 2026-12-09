@@ -7,7 +7,10 @@ import { Card, PageHeader } from '@/ui/Card';
 import { Icon } from '@/ui/Icon';
 import { SegmentedControl } from '@/ui/SegmentedControl';
 import { LessonNeck, type NeckDot } from './LessonNeck';
-import { PlayToggle, StepTitle, TonicPicker } from './LessonParts';
+import { LessonEnd, LessonGoals, PlayToggle, StepTitle, TonicPicker } from './LessonParts';
+import { Quiz } from './Quiz';
+import { pentatonicQuestion } from './quizzes';
+import type { LessonProps } from './types';
 import { upAndDown, useNotePlayer } from './useNotePlayer';
 import s from './Lesson.module.css';
 
@@ -49,7 +52,7 @@ function FingerChips({ cell }: { cell: OctaveCell }) {
   );
 }
 
-export function PentatonicLesson() {
+export function PentatonicLesson({ lesson }: LessonProps) {
   const [scaleId, setScaleId] = useState<LessonScaleId>('minorPentatonic');
   const [tonicName, setTonicName] = useState('A');
   const [labels, setLabels] = useState<LabelMode>('finger');
@@ -122,6 +125,7 @@ export function PentatonicLesson() {
   return (
     <div className={s.page}>
       <PageHeader eyebrow={T.eyebrow} title={T.title} lead={T.lead} />
+      <LessonGoals lesson={lesson} />
 
       {/* Controles: escala e tom valem para todos os diagramas da aula. */}
       <div className={s.controls}>
@@ -312,6 +316,7 @@ export function PentatonicLesson() {
         <section className={s.section} aria-labelledby="aula-passo-4">
           <StepTitle n={4} id="aula-passo-4" title={T.step4.title} />
           <p className={s.body}>{T.step4.body}</p>
+          <p className={s.body}>{T.step4.context}</p>
           <Card className={s.demo}>
             <div className={s.demoHead}>
               <p className={s.demoCaption}>
@@ -346,32 +351,7 @@ export function PentatonicLesson() {
         </section>
       )}
 
-      {/* Plano e erros comuns */}
-      <div className={s.wrapUp}>
-        <Card as="section" aria-labelledby="aula-plano">
-          <h2 id="aula-plano" className={s.sectionTitle}>
-            {T.routine.title}
-          </h2>
-          <ol className={s.routine}>
-            {T.routine.items.map((item) => (
-              <li key={item.title}>
-                <span className={s.routineDay}>{item.title}</span>
-                <span>{item.text}</span>
-              </li>
-            ))}
-          </ol>
-        </Card>
-        <Card as="section" aria-labelledby="aula-erros">
-          <h2 id="aula-erros" className={s.sectionTitle}>
-            {T.mistakes.title}
-          </h2>
-          <ul className={s.mistakes}>
-            {T.mistakes.items.map((m) => (
-              <li key={m}>{m}</li>
-            ))}
-          </ul>
-        </Card>
-      </div>
+      <LessonEnd lesson={lesson} quiz={<Quiz key={scaleId} slug={lesson.slug} generate={() => pentatonicQuestion(scaleId)} />} />
     </div>
   );
 }

@@ -2,9 +2,12 @@ export const ROUTES = {
   harmonicField: '/campo-harmonico',
   practice: '/pratica',
   chords: '/acordes',
-  insights: '/insights',
+  lessons: '/aulas',
   /** Aula guiada; o slug vem de `LESSONS` em `content/lessons.ts`. */
-  lesson: '/insights/aulas/:slug',
+  lesson: '/aulas/:slug',
+  /** Endereço antigo das aulas (quando ficavam dentro de Insights): redireciona. */
+  legacyLesson: '/insights/aulas/:slug',
+  insights: '/insights',
 } as const;
 
 export const lessonLink = (slug: string): string => ROUTES.lesson.replace(':slug', encodeURIComponent(slug));

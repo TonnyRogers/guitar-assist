@@ -42,7 +42,7 @@ src/
 │   ├── fretboard/  afinação, gerador de digitações (voicings.ts), mapa do braço
 │   └── audio/      AudioEngine + SynthEngine (Karplus-Strong) + SampleEngine + loader lazy
 ├── content/        Conteúdo didático tipado (textos, progressões, estilos, dicas, insights)
-├── features/       Uma pasta por tela: harmonic-field/, practice/, chord-explorer/, insights/
+├── features/       Uma pasta por tela: harmonic-field/, practice/, chord-explorer/, lessons/, insights/
 ├── ui/             Design system: Button, SegmentedControl, ModeSelector, Card, FunctionBadge,
 │                   Icon, PlayButton, ChordDiagram (SVG), FretboardMap (SVG)
 ├── hooks/          useCurrentKey (tom + campo atual), usePlayback (reprodução)
@@ -124,7 +124,7 @@ fixo nos componentes. Antes de usar um token novo, adicione-o nos dois temas.
 | Texto da explicação tons/semitons e terças | `content/fieldTheory.ts` (fórmulas, regras das tríades e das sétimas). Os números vêm de `scaleSteps()` e de `ChordTone.interval.semitones`; não os escreva à mão no componente. |
 | Nova afinação | Crie um `Tuning` em `core/fretboard/tuning.ts`; `getVoicings(chord, { tuning })` e `chordToneMap` já aceitam. Os diagramas assumem 6 cordas. |
 | Nova tela | `features/<nome>/<Nome>Page.tsx` (default export) + rota em `app/routes.ts` + `lazy()` e `<Route>` em `App.tsx` + item no `NAV` de `Layout.tsx`. |
-| Nova aula guiada | Resumo em `LESSONS` (`content/lessons.ts`), textos em `content/<aula>.ts` e o componente em `features/insights/lessons/`, registrado pelo slug em `LESSON_COMPONENTS` (`LessonPage.tsx`). A rota `/insights/aulas/:slug` já existe; use `lessonLink()`. Diagramas de trecho do braço: `LessonNeck`. Escalas por células de uma oitava: `octaveCells`/`chainCells` (`core/fretboard/octaveCells.ts`). Mapa de uma nota em 5 blocos (CAGED): `noteBlocks`/`shapeBlocks` (`core/fretboard/noteBlocks.ts`). Intervalos em relação a uma tônica fixa no braço: `intervalColumn`/`intervalMap` (`core/fretboard/intervalMap.ts`). Peças comuns: `LessonParts.tsx` e `useNotePlayer.ts`. |
+| Nova aula guiada | Aulas (`/aulas`) é uma seção separada de Insights (dicas curtas). Em `LESSONS` (`content/lessons.ts`, na ordem da trilha): resumo, `goals`, `plan` (cada item com `id` estável e critério `done` objetivo), `mistakes` e `nextStep`. Textos dos passos em `content/<aula>Lesson.ts`. Componente em `features/lessons/` recebendo `{ lesson }`, registrado pelo slug em `LESSON_COMPONENTS` (`LessonPage.tsx`), com `<LessonGoals>` após o título e `<LessonEnd quiz={<Quiz generate=… />}>` no fim. O gerador de perguntas vai em `quizzes.ts`, com a resposta calculada pelo core e teste em `quizzes.test.ts`. O progresso fica em `progress.ts` (chave `guitar-assist:lessons`). Use `lessonLink()`; `/insights/aulas/:slug` redireciona. Diagramas de trecho do braço: `LessonNeck`. Escalas por células de uma oitava: `octaveCells`/`chainCells` (`core/fretboard/octaveCells.ts`). Mapa de uma nota em 5 blocos (CAGED): `noteBlocks`/`shapeBlocks` (`core/fretboard/noteBlocks.ts`). Intervalos em relação a uma tônica fixa no braço: `intervalColumn`/`intervalMap` (`core/fretboard/intervalMap.ts`). Peças comuns: `LessonParts.tsx` e `useNotePlayer.ts`. |
 | Novo ícone | Adicione o path em `PATHS` de `ui/Icon.tsx` (viewBox 24, traço `currentColor`). |
 | Samples de áudio reais | `docs/audio-samples.md` e `config/audio.ts`. |
 

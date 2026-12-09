@@ -11,6 +11,7 @@ const NUMBER_NAMES_PT: Record<number, string> = {
   5: 'Quinta',
   6: 'Sexta',
   7: 'Sétima',
+  8: 'Oitava',
   9: 'Nona',
   11: 'Décima primeira',
   13: 'Décima terceira',

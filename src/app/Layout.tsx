@@ -11,6 +11,7 @@ const NAV: { to: string; label: string; short: string; icon: IconName }[] = [
   { to: ROUTES.harmonicField, label: 'Campo harmônico', short: 'Campo', icon: 'circle' },
   { to: ROUTES.practice, label: 'Prática', short: 'Prática', icon: 'target' },
   { to: ROUTES.chords, label: 'Acordes', short: 'Acordes', icon: 'grid' },
+  { to: ROUTES.lessons, label: 'Aulas', short: 'Aulas', icon: 'book' },
   { to: ROUTES.insights, label: 'Insights', short: 'Insights', icon: 'spark' },
 ];
 

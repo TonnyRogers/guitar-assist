@@ -11,25 +11,37 @@ import { STANDARD_TUNING, type Tuning } from './tuning';
  * vale para qualquer tônica.
  */
 
+/** Rótulo simples de cada classe de intervalo (0–11 semitons). */
+export const SEMITONE_LABELS: readonly string[] = ['1', 'b2', '2', 'b3', '3', '4', '#4', '5', 'b6', '6', 'b7', '7'];
+
+/** Tensões: com mais de uma oitava de distância, 2ª, 4ª e 6ª viram 9ª, 11ª e 13ª. */
+const TENSIONS: Readonly<Record<number, string>> = { 1: 'b9', 2: '9', 5: '11', 6: '#11', 8: 'b13', 9: '13' };
+
 /**
- * Rótulo de cada distância em semitons, no uso mais comum em cifras:
- * 2 = 9, 6 = #11 (Lídio), 8 = b13. A oitava é '1'.
+ * Rótulo pela distância real em semitons até a tônica (pode ser negativa).
+ * Notas do acorde (1, 3, 5, 7) mantêm o nome simples em qualquer oitava; as
+ * tensões ganham o nome composto a partir de uma oitava acima (14 → 9,
+ * 18 → #11). Uma ou mais oitavas exatas acima da tônica → '8'.
  */
-export const SEMITONE_LABELS: readonly string[] = ['1', 'b9', '9', 'b3', '3', '4', '#11', '5', 'b13', '6', 'b7', '7'];
+export function intervalLabelFor(distance: number): string {
+  const cls = mod(distance, 12);
+  if (distance >= 12 && cls === 0) return '8';
+  if (distance >= 12 && TENSIONS[cls]) return TENSIONS[cls];
+  return SEMITONE_LABELS[cls];
+}
 
 export interface IntervalPosition {
   readonly string: number;
   readonly fret: number;
   readonly midi: number;
-  /** Semitons acima da tônica, reduzidos à oitava (0–11). */
+  /** Classe do intervalo: semitons acima da tônica, reduzidos à oitava (0–11). */
   readonly semitones: number;
   readonly label: string;
 }
 
 function position(string: number, fret: number, rootMidi: number, tuning: Tuning): IntervalPosition {
   const midi = tuning.strings[string] + fret;
-  const semitones = mod(midi - rootMidi, 12);
-  return { string, fret, midi, semitones, label: SEMITONE_LABELS[semitones] };
+  return { string, fret, midi, semitones: mod(midi - rootMidi, 12), label: intervalLabelFor(midi - rootMidi) };
 }
 
 /**

@@ -73,7 +73,7 @@ export const LESSON_TEXT = {
 
   problem: {
     title: 'Por que a escala não entra na cabeça',
-    body: 'O erro mais comum é estudar a escala em várias oitavas de uma vez, cobrindo todas as cordas numa região do braço. São muitas notas, muitas digitações diferentes e nenhuma referência clara.',
+    body: 'Um erro comum é estudar a escala em várias oitavas de uma vez, cobrindo todas as cordas numa região do braço. São muitas notas, várias digitações diferentes e nenhuma referência clara.',
     before: 'Tudo de uma vez',
     after: 'Uma oitava por vez',
   },
@@ -96,8 +96,8 @@ export const LESSON_TEXT = {
 
   step3: {
     title: 'A pegadinha entre as cordas Sol e Si',
-    body: 'Quase todas as cordas vizinhas estão a 5 casas de distância. Entre Sol e Si são só 4: a corda Si está meio tom "atrasada". Por isso, quando o desenho passa da Sol para a Si, ele anda uma casa para frente, em direção ao corpo do instrumento.',
-    rule: 'Cruzou da corda Sol para a Si? Mesmos dedos, uma casa à frente.',
+    body: 'As cordas vizinhas são afinadas a uma 4ª justa de distância (5 casas), menos o par Sol e Si, afinado a uma 3ª maior (4 casas). A corda Si fica meio tom "atrasada" em relação às outras. Por isso, quando o desenho passa da Sol para a Si, ele anda uma casa para frente, em direção ao corpo do instrumento, e continua assim na corda Mi aguda.',
+    rule: 'Cruzou da corda Sol para a Si? Mesmos dedos, uma casa à frente (na Si e na Mi aguda).',
     noShift: 'Sem passar pela corda Si',
     withShift: 'Passando pela corda Si',
   },
@@ -105,25 +105,7 @@ export const LESSON_TEXT = {
   step4: {
     title: 'Ligue as células e ganhe duas oitavas',
     body: 'A nota final de uma célula é a tônica da próxima. Ao chegar nela, troque de posição: toque essa tônica com o dedo inicial do desenho e repita tudo. Duas células encadeadas cobrem duas oitavas com uma única digitação.',
-  },
-
-  routine: {
-    title: 'Plano de estudo',
-    items: [
-      { title: 'Dia 1', text: 'Só a célula da corda mais grave. Suba e desça 10 vezes a 60 bpm, uma nota por tempo, falando os dedos.' },
-      { title: 'Dia 2', text: 'A mesma célula na segunda corda de tônica. Alterne entre as duas regiões sem parar o metrônomo.' },
-      { title: 'Dia 3', text: 'Células que cruzam Sol → Si. Toque devagar e sinta a mão andar uma casa na hora da troca.' },
-      { title: 'Dia 4', text: 'Encadeie duas células. Quando estiver limpo, suba 4 bpm por dia.' },
-      { title: 'Depois', text: 'Improvise frases curtas dentro de uma célula só, terminando sempre na tônica. Limite ajuda a criar.' },
-    ],
-  },
-
-  mistakes: {
-    title: 'Erros comuns',
-    items: [
-      'Trocar de dedo na tônica a cada região. O dedo da tônica é a âncora: mantenha sempre o mesmo.',
-      'Esquecer o deslocamento na corda Si. Se uma nota soar estranha logo depois da corda Sol, confira se a mão avançou uma casa.',
-      'Pular para a escala inteira cedo demais. Só junte células quando cada uma sair sem pensar.',
-    ],
+    context:
+      'Esse caminho atravessa o braço na diagonal. As "caixas" tradicionais da pentatônica organizam as mesmas notas numa região fixa, com duas notas por corda. São caminhos diferentes para as mesmas notas: as células ajudam a decorar e a atravessar o braço, e as caixas ajudam a tocar sem sair do lugar. Vale conhecer os dois.',
   },
 } as const;
