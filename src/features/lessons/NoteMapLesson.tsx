@@ -16,7 +16,10 @@ import { Card, PageHeader } from '@/ui/Card';
 import { Icon } from '@/ui/Icon';
 import { SegmentedControl } from '@/ui/SegmentedControl';
 import { LessonNeck, type NeckDot } from './LessonNeck';
-import { PlayToggle, StepTitle, TonicPicker } from './LessonParts';
+import { LessonEnd, LessonGoals, PlayToggle, StepTitle, TonicPicker } from './LessonParts';
+import { Quiz } from './Quiz';
+import { noteMapQuestion } from './quizzes';
+import type { LessonProps } from './types';
 import { upAndDown, useNotePlayer } from './useNotePlayer';
 import s from './Lesson.module.css';
 
@@ -31,7 +34,7 @@ const stringsOf = (b: NoteBlock) =>
     .map(ordinal)
     .join(' · ');
 
-export function NoteMapLesson() {
+export function NoteMapLesson({ lesson }: LessonProps) {
   const [tonicName, setTonicName] = useState('C');
   const [blockIdx, setBlockIdx] = useState(0);
   const [follow, setFollow] = useState<BlockShape>('E');
@@ -104,6 +107,7 @@ export function NoteMapLesson() {
   return (
     <div className={s.page}>
       <PageHeader eyebrow={T.eyebrow} title={T.title} lead={T.lead} />
+      <LessonGoals lesson={lesson} />
 
       <div className={s.controls}>
         <TonicPicker
@@ -145,6 +149,7 @@ export function NoteMapLesson() {
       <section className={s.section} aria-labelledby="mapa-passo-1">
         <StepTitle n={1} id="mapa-passo-1" title={T.step1.title} />
         <p className={s.body}>{T.step1.body}</p>
+        <p className={s.body}>{T.step1.how}</p>
         <Card className={s.demo}>
           <div className={s.demoHead}>
             <SegmentedControl
@@ -192,7 +197,7 @@ export function NoteMapLesson() {
         <ol className={s.chain} aria-label="Sequência dos blocos">
           {blocks.map((b, i) => {
             const next = blocks[i + 1];
-            const shared = next?.notes.find((n) => inBlock(b, n));
+            const shared = next?.notes.filter((n) => inBlock(b, n)) ?? [];
             return (
               <li key={`${b.shape}-${b.minFret}`} className={s.chainItem}>
                 <button type="button" className={cx(s.chainBlock, i === currentIdx && s.chainBlockActive)} onClick={() => choose(i)}>
@@ -206,9 +211,10 @@ export function NoteMapLesson() {
                     </span>
                   </span>
                 </button>
-                {shared && (
+                {shared.length > 0 && (
                   <span className={s.chainLink}>
-                    <Icon name="arrowRight" size={14} /> ponte: {ordinal(shared.string)} corda, casa {shared.fret}
+                    <Icon name="arrowRight" size={14} /> {shared.length > 1 ? 'pontes' : 'ponte'}:{' '}
+                    {shared.map((n) => `${ordinal(n.string)} corda`).join(' e ')}, casa {shared[0].fret}
                   </span>
                 )}
               </li>
@@ -265,31 +271,7 @@ export function NoteMapLesson() {
         </div>
       </section>
 
-      <div className={s.wrapUp}>
-        <Card as="section" aria-labelledby="mapa-plano">
-          <h2 id="mapa-plano" className={s.sectionTitle}>
-            {T.routine.title}
-          </h2>
-          <ol className={s.routine}>
-            {T.routine.items.map((item) => (
-              <li key={item.title}>
-                <span className={s.routineDay}>{item.title}</span>
-                <span>{item.text}</span>
-              </li>
-            ))}
-          </ol>
-        </Card>
-        <Card as="section" aria-labelledby="mapa-erros">
-          <h2 id="mapa-erros" className={s.sectionTitle}>
-            {T.mistakes.title}
-          </h2>
-          <ul className={s.mistakes}>
-            {T.mistakes.items.map((m) => (
-              <li key={m}>{m}</li>
-            ))}
-          </ul>
-        </Card>
-      </div>
+      <LessonEnd lesson={lesson} quiz={<Quiz slug={lesson.slug} generate={noteMapQuestion} />} />
     </div>
   );
 }

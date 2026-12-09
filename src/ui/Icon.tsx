@@ -53,6 +53,12 @@ const PATHS = {
   ),
   swap: <path d="M7 4 3.5 7.5 7 11M3.5 7.5h13M17 13l3.5 3.5L17 20m3.5-3.5h-13" />,
   close: <path d="M6 6l12 12M18 6 6 18" />,
+  book: (
+    <>
+      <path d="M12 6.5C10.3 5.2 7.9 4.5 4.5 4.5v13c3.4 0 5.8.7 7.5 2 1.7-1.3 4.1-2 7.5-2v-13c-3.4 0-5.8.7-7.5 2Z" />
+      <path d="M12 6.5v13" />
+    </>
+  ),
 } as const;
 
 export type IconName = keyof typeof PATHS;

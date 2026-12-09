@@ -16,7 +16,10 @@ import { Card, PageHeader } from '@/ui/Card';
 import { Icon } from '@/ui/Icon';
 import { SegmentedControl } from '@/ui/SegmentedControl';
 import { LessonNeck, type NeckDot } from './LessonNeck';
-import { PlayToggle, StepTitle } from './LessonParts';
+import { LessonEnd, LessonGoals, PlayToggle, StepTitle } from './LessonParts';
+import { Quiz } from './Quiz';
+import { intervalQuestion } from './quizzes';
+import type { LessonProps } from './types';
 import { upAndDown, useNotePlayer } from './useNotePlayer';
 import s from './Lesson.module.css';
 
@@ -38,7 +41,7 @@ const MIN_FRET = 1;
 const MAX_FRET = 12;
 const ordinal = (string: number) => `${stringNumber(string)}ª`;
 
-export function IntervalColumnsLesson() {
+export function IntervalColumnsLesson({ lesson }: LessonProps) {
   const [rootStringKey, setRootStringKey] = useState<RootString>('0');
   const [rootFret, setRootFret] = useState(7);
   const [labels, setLabels] = useState<LabelMode>('interval');
@@ -61,14 +64,17 @@ export function IntervalColumnsLesson() {
   const regionTo = rootFret + 1;
   const region = useMemo(() => intervalMap(rootString, rootFret, regionFrom, regionTo), [rootString, rootFret, regionFrom, regionTo]);
 
+  // Compara pela classe do intervalo: no braço, a #11 pode aparecer como #4 (mesma nota, outra oitava).
+  const filterClasses = new Set(filter.intervals.map((l) => parseInterval(l).semitones % 12));
   const regionDots: NeckDot[] = region.map((p) => {
-    const on = filter.intervals.length === 0 || filter.intervals.includes(p.label);
+    const on = filterClasses.size === 0 || filterClasses.has(p.semitones);
     return { string: p.string, fret: p.fret, text: text(p), root: p.semitones === 0, faint: !on };
   });
 
   return (
     <div className={s.page}>
       <PageHeader eyebrow={T.eyebrow} title={T.title} lead={T.lead} />
+      <LessonGoals lesson={lesson} />
 
       <div className={s.controls}>
         <SegmentedControl label="Corda da tônica" value={rootStringKey} onChange={setRootStringKey} options={ROOT_STRINGS} />
@@ -112,7 +118,7 @@ export function IntervalColumnsLesson() {
         n={1}
         id="int-passo-1"
         title={T.step1.title}
-        body={T.step1.body}
+        body={`${T.step1.body} ${T.step1.octave}`}
         tip={T.step1.tip}
         rootString={rootString}
         rootFret={rootFret}
@@ -172,31 +178,7 @@ export function IntervalColumnsLesson() {
         </p>
       )}
 
-      <div className={s.wrapUp}>
-        <Card as="section" aria-labelledby="int-plano">
-          <h2 id="int-plano" className={s.sectionTitle}>
-            {T.routine.title}
-          </h2>
-          <ol className={s.routine}>
-            {T.routine.items.map((item) => (
-              <li key={item.title}>
-                <span className={s.routineDay}>{item.title}</span>
-                <span>{item.text}</span>
-              </li>
-            ))}
-          </ol>
-        </Card>
-        <Card as="section" aria-labelledby="int-erros">
-          <h2 id="int-erros" className={s.sectionTitle}>
-            {T.mistakes.title}
-          </h2>
-          <ul className={s.mistakes}>
-            {T.mistakes.items.map((m) => (
-              <li key={m}>{m}</li>
-            ))}
-          </ul>
-        </Card>
-      </div>
+      <LessonEnd lesson={lesson} quiz={<Quiz slug={lesson.slug} generate={intervalQuestion} />} />
     </div>
   );
 }

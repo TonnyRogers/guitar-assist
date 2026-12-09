@@ -214,3 +214,14 @@ describe('cifras', () => {
     expect(buildChord(note('G#'), 'dim7').tones.map((t) => noteName(t.note))).toEqual(['G#', 'B', 'D', 'F']);
   });
 });
+
+describe('intervalNamePt', () => {
+  it('nomeia oitava, tensões e intervalos simples', async () => {
+    const { intervalNamePt, parseInterval } = await import('./intervals');
+    expect(intervalNamePt(parseInterval('8'))).toBe('Oitava justa');
+    expect(intervalNamePt(parseInterval('b2'))).toBe('Segunda menor');
+    expect(intervalNamePt(parseInterval('#4'))).toBe('Quarta aumentada');
+    expect(intervalNamePt(parseInterval('#11'))).toBe('Décima primeira aumentada');
+    expect(intervalNamePt(parseInterval('13'))).toBe('Décima terceira maior');
+  });
+});

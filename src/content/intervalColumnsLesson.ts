@@ -40,13 +40,15 @@ export const INTERVAL_COLUMNS_TEXT = {
   step1: {
     title: 'Na casa da tônica',
     body: 'Comece pela tônica e desça corda por corda, sem sair da casa. A sequência é sempre a mesma.',
-    tip: 'Toque a tônica junto com a 7ª menor. Esse é o som que aparece nos acordes com sétima (7 e m7): quando você ouvir, vai reconhecer.',
+    octave:
+      'Cada corda soa mais aguda que a anterior. A 3ª menor desta casa, por exemplo, está uma oitava acima da 3ª menor "colada" na tônica: a altura muda, mas a função no acorde é a mesma.',
+    tip: 'Toque a tônica junto com a 7ª menor. Esse som aparece nos acordes com 7ª menor (7, m7 e m7(b5)): quando você ouvir, vai reconhecer.',
   },
 
   step2: {
     title: 'Meio tom antes da tônica',
-    body: 'Volte uma casa e faça o mesmo. Agora a 6ª corda é a 7ª maior, e a sequência traz a 3ª maior, a 6ª, a 9ª e a 11ª aumentada.',
-    tip: 'A 11ª aumentada (ou 4ª aumentada) é o som do modo lídio. A última corda repete a 7ª maior, duas oitavas acima.',
+    body: 'Volte uma casa e faça o mesmo. Agora a 6ª corda é a 7ª maior, e a sequência traz a 3ª maior, a 6ª, a 9ª e a 11ª aumentada. A 9ª e a 11ª são a 2ª e a 4ª uma oitava acima: com essa distância, elas ganham nome de tensão do acorde.',
+    tip: 'A 11ª aumentada (ou 4ª aumentada) é a nota característica do modo lídio. A última corda repete a 7ª maior, duas oitavas acima.',
   },
 
   step3: {
@@ -57,25 +59,5 @@ export const INTERVAL_COLUMNS_TEXT = {
   otherString: {
     title: 'E com a tônica na 5ª corda?',
     body: 'A regra de somar uma 4ª continua valendo, mas a passagem Sol → Si chega mais cedo. Por isso a sequência muda a partir da corda Si. Troque a corda da tônica lá em cima e compare.',
-  },
-
-  routine: {
-    title: 'Plano de estudo',
-    items: [
-      { title: 'Dia 1', text: 'Só a casa da tônica. Desça falando os intervalos: "tônica, quarta, sétima, terça menor, quinta, oitava".' },
-      { title: 'Dia 2', text: 'Toque cada intervalo junto com a tônica e preste atenção no som de cada um.' },
-      { title: 'Dia 3', text: 'Meio tom antes: "sétima maior, terça, sexta, nona, décima primeira aumentada, sétima maior".' },
-      { title: 'Dia 4', text: 'Mude a tônica de casa e repita sem olhar o nome das notas. A sequência não muda.' },
-      { title: 'Depois', text: 'Escolha um acorde (ex.: m7) e monte-o só com as notas das duas casas. Experimente inversões.' },
-    ],
-  },
-
-  mistakes: {
-    title: 'Erros comuns',
-    items: [
-      'Pensar no nome das notas antes dos intervalos. Primeiro a função (3ª, 7ª), depois o nome.',
-      'Esquecer a exceção entre Sol e Si: é ali que a conta de "somar uma 4ª" muda.',
-      'Achar que a sequência vale para qualquer corda. Ela vale com a tônica na 6ª corda; na 5ª corda muda depois da corda Sol.',
-    ],
   },
 } as const;

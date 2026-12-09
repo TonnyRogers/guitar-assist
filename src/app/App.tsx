@@ -1,7 +1,7 @@
 import { lazy, useEffect } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom';
 import { Layout } from './Layout';
-import { ROUTES } from './routes';
+import { lessonLink, ROUTES } from './routes';
 import { usePrefs } from './store';
 
 // Cada funcionalidade é um chunk separado, carregado sob demanda.
@@ -9,7 +9,14 @@ const HarmonicFieldPage = lazy(() => import('@/features/harmonic-field/HarmonicF
 const PracticePage = lazy(() => import('@/features/practice/PracticePage'));
 const ChordExplorerPage = lazy(() => import('@/features/chord-explorer/ChordExplorerPage'));
 const InsightsPage = lazy(() => import('@/features/insights/InsightsPage'));
-const LessonPage = lazy(() => import('@/features/insights/lessons/LessonPage'));
+const LessonsPage = lazy(() => import('@/features/lessons/LessonsPage'));
+const LessonPage = lazy(() => import('@/features/lessons/LessonPage'));
+
+/** Links antigos (/insights/aulas/:slug) continuam funcionando. */
+function LegacyLessonRedirect() {
+  const { slug = '' } = useParams();
+  return <Navigate to={lessonLink(slug)} replace />;
+}
 
 function useThemeSync() {
   const theme = usePrefs((s) => s.theme);
@@ -29,8 +36,10 @@ export function App() {
           <Route path={ROUTES.harmonicField} element={<HarmonicFieldPage />} />
           <Route path={ROUTES.practice} element={<PracticePage />} />
           <Route path={ROUTES.chords} element={<ChordExplorerPage />} />
-          <Route path={ROUTES.insights} element={<InsightsPage />} />
+          <Route path={ROUTES.lessons} element={<LessonsPage />} />
           <Route path={ROUTES.lesson} element={<LessonPage />} />
+          <Route path={ROUTES.legacyLesson} element={<LegacyLessonRedirect />} />
+          <Route path={ROUTES.insights} element={<InsightsPage />} />
           <Route path="*" element={<Navigate to={ROUTES.harmonicField} replace />} />
         </Route>
       </Routes>

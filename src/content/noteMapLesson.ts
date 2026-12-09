@@ -63,38 +63,19 @@ export const NOTE_MAP_TEXT = {
 
   step1: {
     title: 'Agrupe a nota em 5 blocos',
-    body: 'Cada bloco ocupa umas 3 ou 4 casas e tem 2 ou 3 posições da nota. Quatro deles lembram acordes que você já conhece. Os dois "triângulos" juntam a 6ª e a 1ª corda na mesma casa.',
+    body: 'Cada bloco ocupa 3 ou 4 casas e tem 2 ou 3 posições da nota. Os cinco têm o desenho das tônicas de um acorde aberto que você provavelmente já conhece: C, A, G, E e D. Os dois "triângulos" (formas de G e de E) juntam a 6ª e a 1ª corda na mesma casa, duas oitavas de distância.',
+    how: 'Para se orientar no braço, leia as casas marcadas (3, 5, 7, 9 e 12). Elas ajudam a lembrar onde cada bloco começa.',
   },
 
   step2: {
     title: 'Cada bloco passa a vez para o próximo',
-    body: 'Blocos vizinhos compartilham uma posição: a última nota de um é a primeira do seguinte. A ordem nunca muda: C → A → G → E → D, e depois do D volta o C, 12 casas acima. Por isso o método é conhecido como sistema CAGED.',
-    bridge: 'Pontos com anel: a nota que liga dois blocos.',
+    body: 'Blocos vizinhos se encostam: a posição na borda de um bloco (a casa mais alta dele) é também a borda do próximo. Entre os dois triângulos são duas posições ao mesmo tempo, na 6ª e na 1ª corda. A ordem nunca muda: C → A → G → E → D, e depois do D volta o C, 12 casas acima. Essa sequência dá nome ao método: sistema CAGED.',
+    bridge: 'Pontos com anel: as posições que ligam dois blocos vizinhos.',
   },
 
   step3: {
     title: 'O mapa é o mesmo para todas as notas',
     body: 'Você não precisa decorar 5 blocos para Dó, mais 5 para Ré e mais 5 para Mi. É um mapa só: para trocar de nota, desloque o ponto de partida e o desenho inteiro vai junto.',
     follow: 'Acompanhe um bloco',
-  },
-
-  routine: {
-    title: 'Plano de estudo',
-    items: [
-      { title: 'Dia 1', text: 'Um bloco por vez: toque as notas do bloco dizendo o nome dele em voz alta ("primeiro triângulo").' },
-      { title: 'Dia 2', text: 'Passeie pelo braço tocando só as notas de cada bloco, subindo e descendo, sem parar.' },
-      { title: 'Dia 3', text: 'Troque de nota. Ache o bloco mais perto da pestana e siga a ordem C → A → G → E → D.' },
-      { title: 'Dia 4', text: 'Sorteie uma nota e encontre todas as posições dela em até 30 segundos.' },
-      { title: 'Depois', text: 'Em cada bloco, monte o acorde maior que ele lembra. É o primeiro passo para tocar sem cifra.' },
-    ],
-  },
-
-  mistakes: {
-    title: 'Erros comuns',
-    items: [
-      'Decorar 5 blocos para cada nota. O desenho é um só; o que muda é onde ele começa.',
-      'Pular a ordem dos blocos. Depois do D vem sempre o C, 12 casas acima do C anterior.',
-      'Esquecer as cordas soltas: em notas como Mi e Ré, um dos blocos começa na casa 0.',
-    ],
   },
 } as const;
